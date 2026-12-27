@@ -6,6 +6,7 @@ assert.match(
   process.env.DATABASE_URL,
   /^mysql:\/\/[^/]*@127\.0\.0\.1:3306\/recipes_test$/,
 );
+process.env.REGISTRATION_ENABLED = 'true';
 const app = require('../dist/app').default;
 const db = require('../dist/database/prismaClient').default;
 const server = app.listen(0, '127.0.0.1');
