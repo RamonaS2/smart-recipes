@@ -1,3 +1,71 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+html {
+  scroll-padding-block: 10rem 7rem;
+  overflow-wrap: anywhere;
+}
+.text-primary,
+.hover\:text-primary:hover,
+.group:hover .group-hover\:text-primary,
+.hover\:text-primary-dark:hover {
+  color: #9b3927;
+}
+.text-secondary {
+  color: #436331;
+}
+.text-gray-400,
+.text-gray-500 {
+  color: #555b64;
+}
+.bg-primary,
+.hover\:bg-primary-dark:hover {
+  color: #402019;
+}
+.text-red-500 {
+  color: #a11a23;
+}
+.text-gray-300 {
+  color: #555b64;
+}
+:focus-visible {
+  outline: 3px solid #244e92 !important;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.with-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+.bottom-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+input::placeholder {
+  opacity: 1;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button:focus-visible,
+input:focus-visible {
+  box-shadow: 0 0 0 3px white;
+}
+@media (max-height: 520px), (max-width: 360px) {
+  .with-nav header {
+    position: static;
+  }
+  .bottom-nav {
+    position: static;
+  }
+  .with-nav {
+    padding-bottom: 0;
+  }
+  html {
+    scroll-padding-block: 1rem;
+  }
+}

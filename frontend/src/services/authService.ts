@@ -1,45 +1,20 @@
-const API_URL = 'http://localhost:3001';
-
-/**
- * Realiza a requisição de login para o backend.
- * @param {string} email - Email do usuário.
- * @param {string} password - Senha do usuário.
- * @returns {Promise<{token: string}>} Objeto contendo o token JWT.
- * @throws {Error} Lança erro caso as credenciais sejam inválidas.
- */
-export const loginRequest = async (email: string, password: string) => {
-  const response = await fetch(`${API_URL}/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
+import { logout, request, remaining } from './api';
+let attempt = 0;
+export function cancelLogin() {
+  attempt++;
+}
+async function authenticate(path: string, email: string, password: string) {
+  const id = ++attempt;
+  const { token } = await request<{ token: string }>(path, 'POST', {
+    email,
+    password,
   });
-
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || 'Erro ao conectar com o servidor.');
-  }
-
-  return response.json();
-};
-
-/**
- * Realiza a requisição de cadastro (registro) para o backend.
- * @param {string} email - Email do novo usuário.
- * @param {string} password - Senha do novo usuário.
- * @returns {Promise<{token: string}>} Objeto contendo o token JWT do novo usuário.
- * @throws {Error} Lança erro caso o e-mail já exista ou dados sejam inválidos.
- */
-export const registerRequest = async (email: string, password: string) => {
-  const response = await fetch(`${API_URL}/login/register`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  });
-
-  if (!response.ok) {
-    const errorData = await response.json();
-    throw new Error(errorData.message || 'Erro ao realizar o cadastro.');
-  }
-
-  return response.json();
-};
+  if (id !== attempt || !remaining(token)) throw Error('Sessão inválida.');
+  logout();
+  sessionStorage.setItem('access', token);
+  sessionStorage.setItem('email', email.trim().toLowerCase());
+}
+export const loginRequest = (email: string, password: string) =>
+  authenticate('/login', email, password);
+export const registerRequest = (email: string, password: string) =>
+  authenticate('/login/register', email, password);

@@ -1,0 +1,86 @@
+name: Smart Recipes
+'on':
+  push:
+    branches: ['release/smartcook-006k1']
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+env:
+  CI: 'true'
+  VITE_API_URL: http://127.0.0.1:3001
+  npm_config_fund: 'false'
+  CHECKPOINT_DISABLE: '1'
+jobs:
+  frontend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Dependências, lint e build
+        run: |
+          npm ci --no-audit --ignore-scripts --strict-peer-deps
+          npm ls --all
+          npm audit --audit-level=high
+          npm audit --omit=dev --audit-level=high
+          npm run lint
+          npm run build
+  backend:
+    name: API e integração com Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      mysql:
+        image: mysql@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
+        env:
+          MYSQL_DATABASE: recipes_test
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_ROOT_HOST: '%'
+        ports:
+          - '127.0.0.1:3306:3306'
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=3s --health-retries=25
+    env:
+      DATABASE_URL: mysql://root@127.0.0.1:3306/recipes_test
+      FRONTEND_ORIGIN: http://127.0.0.1:4173
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - name: Preparar banco descartável e API
+        working-directory: backend
+        run: |
+          npm ci --no-audit --ignore-scripts --strict-peer-deps
+          npm ls --all
+          npm audit --audit-level=high
+          npm audit --omit=dev --audit-level=high
+          npm run generate
+          node_modules/.bin/prisma validate
+          node_modules/.bin/prisma migrate deploy
+          node_modules/.bin/prisma migrate status
+          npm run build
+          npm run seed
+          npm run seed
+          NODE_ENV=test JWT_SECRET="$(openssl rand -hex 40)" npm test
+      - name: Exercitar o build com catálogo próprio e axe
+        working-directory: frontend
+        run: |
+          npm ci --no-audit --ignore-scripts --strict-peer-deps
+          node_modules/.bin/playwright install --with-deps chromium
+          npm run build
+          NODE_ENV=test JWT_SECRET="$(openssl rand -hex 40)" npm test

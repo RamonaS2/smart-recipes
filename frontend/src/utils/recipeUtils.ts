@@ -8,6 +8,7 @@ export interface MealDetail {
   strCategory: string;
   strArea: string;
   strInstructions: string;
+  strDescription: string;
   strYoutube?: string;
   strTags?: string;
   [key: string]: string | undefined; // Permite acessar chaves dinâmicas
@@ -30,7 +31,7 @@ export interface Ingredient {
 export const getIngredients = (meal: MealDetail | null): Ingredient[] => {
   if (!meal) return [];
   const ingredients: Ingredient[] = [];
-  
+
   // A API suporta até 20 ingredientes
   for (let i = 1; i <= 20; i++) {
     const ingredient = meal[`strIngredient${i}`];
@@ -39,7 +40,7 @@ export const getIngredients = (meal: MealDetail | null): Ingredient[] => {
     if (ingredient && ingredient.trim() !== '') {
       ingredients.push({
         name: ingredient,
-        measure: measure || ''
+        measure: measure || '',
       });
     }
   }

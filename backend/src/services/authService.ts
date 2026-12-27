@@ -1,50 +1,81 @@
+import { randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import jwt from 'jsonwebtoken';
+import type { RequestHandler } from 'express';
+import { Prisma } from '../generated/prisma/client';
 import prisma from '../database/prismaClient';
-
-/**
- * Cadastra um novo usuário no banco de dados MySQL via Prisma.
- * @param {string} email - Email do usuário.
- * @param {string} password - Senha do usuário.
- * @returns {Promise<{ token: string }>} Retorna um token JWT falso para manter o padrão.
- * @throws {Error} Se o usuário já existir.
- */
-export const registerUser = async (email: string, password: string) => {
-  // 1. O Prisma vai no MySQL verificar se o e-mail já existe
-  const userExists = await prisma.user.findUnique({
-    where: { email },
-  });
-
-  if (userExists) {
-    throw new Error('Este e-mail já está cadastrado.');
+import { HttpError } from '../http';
+const secret = process.env.JWT_SECRET || '';
+if (Buffer.byteLength(secret) < 32)
+  throw Error('Configure JWT_SECRET com pelo menos 32 bytes aleatórios.');
+const invalid = () => new HttpError(401, 'E-mail ou senha incorretos.');
+const issue = (subject: string) => ({
+  token: jwt.sign({}, secret, {
+    subject,
+    issuer: 'smart-recipes',
+    audience: 'web',
+    expiresIn: '30m',
+    algorithm: 'HS256',
+  }),
+});
+let active = 0;
+async function derive(password: string, salt: string) {
+  if (active >= 3) throw new HttpError(503, 'Tente novamente em instantes.');
+  active++;
+  try {
+    return await new Promise<Buffer>((resolve, reject) =>
+      scrypt(
+        password,
+        salt,
+        64,
+        { N: 131072, r: 8, p: 1, maxmem: 160 * 1024 * 1024 },
+        (err, key) => (err ? reject(err) : resolve(key)),
+      ),
+    );
+  } finally {
+    active--;
   }
-
-  // 2. O Prisma insere o novo usuário na tabela "User"
-  const newUser = await prisma.user.create({
-    data: {
-      email,
-      password, // Num projeto avançado, usaríamos a biblioteca 'bcrypt' para criptografar isso!
-    },
-  });
-
-  return { token: `fake-jwt-token-${newUser.id}` };
-};
-
-/**
- * Realiza o login verificando credenciais na tabela User do MySQL.
- * @param {string} email - Email do usuário.
- * @param {string} password - Senha do usuário.
- * @returns {Promise<{ token: string }>} Retorna um token JWT.
- * @throws {Error} Se as credenciais forem inválidas.
- */
-export const loginRequest = async (email: string, password: string) => {
-  // 1. Busca o usuário pelo e-mail
-  const user = await prisma.user.findUnique({
-    where: { email },
-  });
-  
-  // 2. Verifica se o usuário existe e se a senha bate
-  if (!user || user.password !== password) {
-    throw new Error('E-mail ou senha incorretos.');
+}
+export async function registerUser(email: string, password: string) {
+  const salt = randomBytes(16).toString('hex');
+  const key = await derive(password, salt);
+  try {
+    const user = await prisma.user.create({
+      data: { email, password: `scrypt1$${salt}$${key.toString('base64')}` },
+    });
+    return issue(user.id);
+  } catch (err) {
+    if (
+      err instanceof Prisma.PrismaClientKnownRequestError &&
+      err.code === 'P2002'
+    )
+      throw new HttpError(409, 'Não foi possível cadastrar este e-mail.');
+    throw err;
   }
-
-  return { token: `fake-jwt-token-${user.id}` };
+}
+export async function loginRequest(email: string, password: string) {
+  const user = await prisma.user.findUnique({ where: { email } });
+  const parts = /^scrypt1\$([a-f0-9]{32})\$([A-Za-z0-9+/]{86}==)$/.exec(
+    user?.password || '',
+  );
+  const key = await derive(password, parts?.[1] ?? '0'.repeat(32));
+  if (!user || !parts || !timingSafeEqual(key, Buffer.from(parts[2], 'base64')))
+    throw invalid();
+  return issue(user.id);
+}
+export const authenticate: RequestHandler = (req, res, next) => {
+  try {
+    const token = /^Bearer (\S+)$/.exec(req.get('authorization') || '')?.[1];
+    const payload = jwt.verify(token || '', secret, {
+      algorithms: ['HS256'],
+      issuer: 'smart-recipes',
+      audience: 'web',
+      maxAge: '30m',
+    });
+    if (typeof payload === 'string' || !payload.sub || !payload.exp)
+      throw invalid();
+    res.locals.userId = payload.sub;
+  } catch {
+    throw new HttpError(401, 'Sessão inválida ou expirada.');
+  }
+  next();
 };

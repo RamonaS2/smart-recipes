@@ -1,0 +1,710 @@
+[
+  {
+    "id": "900001",
+    "name": "Sopa de abóbora e gengibre",
+    "categoryName": "Sopas",
+    "description": "Duas tigelas de creme alaranjado com um fio de azeite no final.",
+    "image": "/receitas/900001.svg",
+    "instructions": "1. Aqueça a colher de sopa de azeite em fogo médio. Doure os cubos por 4 minutos, virando a cada minuto.\n\n2. Junte o gengibre e o caldo. Tampe parcialmente e cozinhe por 20 minutos ou até a abóbora ceder ao garfo.\n\n3. Desligue, amasse na panela e misture até encorpar. Reparta e termine com a colher de chá de azeite.",
+    "ingredients": [
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa (para refogar)"
+      },
+      {
+        "name": "Abóbora em cubos",
+        "measure": "400 g"
+      },
+      {
+        "name": "Gengibre ralado",
+        "measure": "1 colher de chá"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "450 ml"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de chá (para finalizar)"
+      }
+    ]
+  },
+  {
+    "id": "900002",
+    "name": "Caldo verde de ervilhas",
+    "categoryName": "Sopas",
+    "description": "Ervilhas doces e hortelã fresca para duas cumbucas leves.",
+    "image": "/receitas/900002.svg",
+    "instructions": "1. Refogue a cebola até amaciar no azeite por 4 minutos em fogo baixo.\n\n2. Acrescente caldo e ervilhas. Ferva por 8 minutos ou até ficarem macias.\n\n3. Retire do fogo, amasse as ervilhas e rasgue a hortelã sobre as duas porções.",
+    "ingredients": [
+      {
+        "name": "Ervilha congelada",
+        "measure": "300 g"
+      },
+      {
+        "name": "Cebola picada",
+        "measure": "½ unidade"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "400 ml"
+      },
+      {
+        "name": "Hortelã",
+        "measure": "6 folhas"
+      }
+    ]
+  },
+  {
+    "id": "900003",
+    "name": "Tomate assado na caneca",
+    "categoryName": "Sopas",
+    "description": "Creme rubro com alho adocicado pelo forno, para duas canecas.",
+    "image": "/receitas/900003.svg",
+    "instructions": "1. Aqueça o forno a 210 °C. Corte os tomates em quartos e asse com alho e azeite por 30 minutos.\n\n2. Transfira os tomates, o alho e o líquido da assadeira para uma panela. Amasse, junte o caldo e ferva por 5 minutos.\n\n3. Passe por uma peneira pressionando com uma colher e finalize com manjericão.",
+    "ingredients": [
+      {
+        "name": "Tomate maduro",
+        "measure": "5 unidades"
+      },
+      {
+        "name": "Alho descascado",
+        "measure": "2 dentes"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "250 ml"
+      },
+      {
+        "name": "Manjericão",
+        "measure": "6 folhas"
+      }
+    ]
+  },
+  {
+    "id": "900004",
+    "name": "Canja de milho com arroz",
+    "categoryName": "Sopas",
+    "description": "Sopa de grãos dourados e arroz macio, sem carne. Rende duas porções.",
+    "image": "/receitas/900004.svg",
+    "instructions": "1. Amasse meia xícara de milho e aqueça com o caldo até ferver.\n\n2. Acrescente o restante do milho, a cenoura e o arroz. Cozinhe em fogo médio por 8 minutos, mexendo o fundo.\n\n3. Quando a cenoura estiver macia e a sopa bem quente, sirva com a cebolinha picada.",
+    "ingredients": [
+      {
+        "name": "Milho cozido",
+        "measure": "1 xícara"
+      },
+      {
+        "name": "Arroz cozido",
+        "measure": "½ xícara"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "500 ml"
+      },
+      {
+        "name": "Cenoura ralada",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Cebolinha",
+        "measure": "2 talos"
+      }
+    ]
+  },
+  {
+    "id": "900005",
+    "name": "Lentilha ao limão",
+    "categoryName": "Sopas",
+    "description": "Caldo rústico para dois com toque cítrico e cominho.",
+    "image": "/receitas/900005.svg",
+    "instructions": "1. Lave a lentilha e coloque na panela com a água e o cominho.\n\n2. Ferva, baixe o fogo e cozinhe com a tampa entreaberta por 25 a 35 minutos até amaciar; reponha água quente se necessário.\n\n3. Amasse uma concha de lentilhas, devolva à panela e tempere com sal e limão fora do fogo.",
+    "ingredients": [
+      {
+        "name": "Lentilha seca",
+        "measure": "½ xícara"
+      },
+      {
+        "name": "Água",
+        "measure": "650 ml"
+      },
+      {
+        "name": "Cominho",
+        "measure": "½ colher de chá"
+      },
+      {
+        "name": "Sal",
+        "measure": "¼ colher de chá"
+      },
+      {
+        "name": "Suco de limão",
+        "measure": "1 colher de sopa"
+      }
+    ]
+  },
+  {
+    "id": "900006",
+    "name": "Creme de couve-flor tostada",
+    "categoryName": "Sopas",
+    "description": "Duas porções aveludadas com pequenos floretes crocantes.",
+    "image": "/receitas/900006.svg",
+    "instructions": "1. Separe a couve-flor em floretes pequenos e doure no azeite em panela larga por 7 minutos.\n\n2. Reserve alguns floretes já macios e dourados. Cozinhe os demais com o caldo por 15 minutos ou até desmancharem.\n\n3. Amasse bem, misture a noz-moscada e distribua os floretes reservados sobre o creme.",
+    "ingredients": [
+      {
+        "name": "Couve-flor",
+        "measure": "400 g"
+      },
+      {
+        "name": "Azeite",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "400 ml"
+      },
+      {
+        "name": "Noz-moscada",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900007",
+    "name": "Pepino com manga e gergelim",
+    "categoryName": "Saladas",
+    "description": "Duas porções frescas com contraste de fruta e sementes.",
+    "image": "/receitas/900007.svg",
+    "instructions": "1. Toste o gergelim em frigideira seca por 2 minutos, mexendo, e deixe esfriar.\n\n2. Fatie o pepino em meias-luas. Descasque a manga e corte a polpa em cubos.\n\n3. Misture a manga e o pepino com sal e limão, espere 5 minutos e salpique o gergelim.",
+    "ingredients": [
+      {
+        "name": "Pepino",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Manga firme",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Gergelim",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Suco de limão",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Sal",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900008",
+    "name": "Beterraba com laranja",
+    "categoryName": "Saladas",
+    "description": "Gomos cítricos entre lâminas de beterraba e rúcula. Serve duas pessoas.",
+    "image": "/receitas/900008.svg",
+    "instructions": "1. Fatie as beterrabas finamente. Descasque a laranja e separe os gomos de laranja sobre uma tigela para colher o suco.\n\n2. Misture o suco recolhido com azeite e sal.\n\n3. Arrume a rúcula em dois pratos, alterne beterraba e laranja e regue com o molho.",
+    "ingredients": [
+      {
+        "name": "Beterraba cozida",
+        "measure": "2 unidades"
+      },
+      {
+        "name": "Laranja",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Rúcula",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Sal",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900009",
+    "name": "Grão-de-bico no jardim",
+    "categoryName": "Saladas",
+    "description": "Uma salada para dois com pequenos tomates e muita salsa.",
+    "image": "/receitas/900009.svg",
+    "instructions": "1. Escorra os grãos e corte cada tomate ao meio.\n\n2. Amasse uma colher dos grãos com vinagre e azeite até fazer um molho espesso.\n\n3. Envolva os grãos restantes e os tomates no molho, junte salsa e deixe na geladeira por 10 minutos antes de servir.",
+    "ingredients": [
+      {
+        "name": "Grão-de-bico cozido",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Tomate-cereja",
+        "measure": "10 unidades"
+      },
+      {
+        "name": "Salsa picada",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Vinagre de maçã",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Azeite",
+        "measure": "2 colheres de sopa"
+      }
+    ]
+  },
+  {
+    "id": "900010",
+    "name": "Repolho roxo com maçã",
+    "categoryName": "Saladas",
+    "description": "Tiras crocantes unidas por um molho suave de iogurte. Serve duas pessoas.",
+    "image": "/receitas/900010.svg",
+    "instructions": "1. Corte o repolho em tiras bem finas, acrescente sal e massageie por 1 minuto.\n\n2. Retire as sementes da maçã e corte em palitos. Banhe os palitos no limão.\n\n3. Misture tudo com o iogurte e refrigere por 10 minutos.",
+    "ingredients": [
+      {
+        "name": "Repolho roxo",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Maçã",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Iogurte natural",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Suco de limão",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Sal",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900011",
+    "name": "Abobrinha morna com hortelã",
+    "categoryName": "Saladas",
+    "description": "Fitas douradas e folhas frescas para duas entradas.",
+    "image": "/receitas/900011.svg",
+    "instructions": "1. Corte as abobrinhas em fitas com um descascador.\n\n2. Aqueça o azeite em frigideira larga. Salteie as fitas em duas levas, por cerca de 2 minutos cada.\n\n3. Transfira as fitas ainda mornas para os pratos, esfarele o queijo por cima e acrescente hortelã rasgada e pimenta.",
+    "ingredients": [
+      {
+        "name": "Abobrinha",
+        "measure": "2 unidades"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Hortelã",
+        "measure": "8 folhas"
+      },
+      {
+        "name": "Queijo minas",
+        "measure": "60 g"
+      },
+      {
+        "name": "Pimenta-do-reino",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900012",
+    "name": "Milho com feijão e coentro",
+    "categoryName": "Saladas",
+    "description": "Salada de duas cores com molho de lima para duas pessoas.",
+    "image": "/receitas/900012.svg",
+    "instructions": "1. Escorra o milho e o feijão separadamente e deixe esfriar.\n\n2. Bata o suco de lima com azeite usando um garfo até ficar turvo.\n\n3. Junte os grãos e o molho, acrescente o coentro picado e sirva frio.",
+    "ingredients": [
+      {
+        "name": "Feijão-preto cozido",
+        "measure": "1 xícara"
+      },
+      {
+        "name": "Milho cozido",
+        "measure": "1 xícara"
+      },
+      {
+        "name": "Coentro",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Suco de lima",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      }
+    ]
+  },
+  {
+    "id": "900013",
+    "name": "Arroz de ervas e castanhas",
+    "categoryName": "Pratos",
+    "description": "Um arroz soltinho com perfume de salsa e crocância de caju. Serve dois.",
+    "image": "/receitas/900013.svg",
+    "instructions": "1. Pique as castanhas grosseiramente e toste por 2 minutos em frigideira seca. Reserve.\n\n2. Adicione azeite e alho picado à frigideira. Assim que o alho perfumar, junte o arroz e mexa por 4 minutos até estar bem quente.\n\n3. Fora do fogo, misture a salsa e espalhe as castanhas por cima.",
+    "ingredients": [
+      {
+        "name": "Arroz cozido",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Castanha-de-caju",
+        "measure": "¼ de xícara"
+      },
+      {
+        "name": "Salsa picada",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Alho",
+        "measure": "1 dente"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      }
+    ]
+  },
+  {
+    "id": "900014",
+    "name": "Penne com molho de pimentão",
+    "categoryName": "Pratos",
+    "description": "Massa para dois com molho vermelho de pimentão e ricota.",
+    "image": "/receitas/900014.svg",
+    "instructions": "1. Tire as sementes do pimentão e corte em cubos. Refogue no azeite em fogo baixo com tampa por 12 minutos, mexendo às vezes.\n\n2. Cozinhe o penne na água fervente com sal pelo tempo da embalagem. Reserve meia xícara da água antes de escorrer.\n\n3. Amasse o pimentão com a ricota, acrescente a água aos poucos e envolva a massa. Aqueça mais 1 minuto e sirva.",
+    "ingredients": [
+      {
+        "name": "Penne",
+        "measure": "180 g"
+      },
+      {
+        "name": "Pimentão vermelho",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Ricota",
+        "measure": "80 g"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Água",
+        "measure": "2 litros"
+      },
+      {
+        "name": "Sal",
+        "measure": "1 colher de chá"
+      }
+    ]
+  },
+  {
+    "id": "900015",
+    "name": "Batatas douradas com alecrim",
+    "categoryName": "Pratos",
+    "description": "Cubos de batata e cebola assados numa só forma. Duas porções.",
+    "image": "/receitas/900015.svg",
+    "instructions": "1. Preaqueça o forno a 220 °C. Lave e seque as batatas e corte em cubos de 2 cm. Divida a cebola em gomos.\n\n2. Misture os legumes com o azeite, o sal e as folhas de alecrim. Espalhe em uma camada na assadeira.\n\n3. Asse por 35 a 45 minutos, virando na metade, até dourar e o garfo atravessar os cubos.",
+    "ingredients": [
+      {
+        "name": "Batata",
+        "measure": "500 g"
+      },
+      {
+        "name": "Cebola roxa",
+        "measure": "1 unidade"
+      },
+      {
+        "name": "Alecrim",
+        "measure": "2 ramos"
+      },
+      {
+        "name": "Azeite",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Sal",
+        "measure": "½ colher de chá"
+      }
+    ]
+  },
+  {
+    "id": "900016",
+    "name": "Cuscuz de cenoura e ervilha",
+    "categoryName": "Pratos",
+    "description": "Flocos de milho macios com legumes coloridos. Serve duas pessoas.",
+    "image": "/receitas/900016.svg",
+    "instructions": "1. Misture o flocão com ½ xícara de água e sal. Deixe hidratar por 10 minutos.\n\n2. Solte com garfo e junte a cenoura e a ervilha. Coloque 2 xícaras de água na base da cuscuzeira, sem tocar o cesto.\n\n3. Acomode os flocos no cesto sem apertar. Tampe e cozinhe por 12 minutos depois que subir vapor. Descanse por 3 minutos e desenforme.",
+    "ingredients": [
+      {
+        "name": "Flocão de milho",
+        "measure": "1 xícara"
+      },
+      {
+        "name": "Água",
+        "measure": "½ xícara (para hidratar)"
+      },
+      {
+        "name": "Sal",
+        "measure": "¼ colher de chá"
+      },
+      {
+        "name": "Cenoura ralada",
+        "measure": "½ unidade"
+      },
+      {
+        "name": "Ervilha cozida",
+        "measure": "½ xícara"
+      },
+      {
+        "name": "Água",
+        "measure": "2 xícaras (para o vapor)"
+      }
+    ]
+  },
+  {
+    "id": "900017",
+    "name": "Polenta com cogumelos",
+    "categoryName": "Pratos",
+    "description": "Creme de milho com fatias de champignon douradas para dois.",
+    "image": "/receitas/900017.svg",
+    "instructions": "1. Dissolva o fubá em uma xícara de caldo frio. Leve o restante à fervura e adicione a mistura mexendo com um batedor de arame.\n\n2. Baixe o fogo, tampe parcialmente e cozinhe por 25 a 30 minutos, mexendo frequentemente até ficar cremosa e sem gosto de fubá cru.\n\n3. Fatie os cogumelos e salteie em azeite por 7 minutos, até dourar. Adicione tomilho e distribua sobre a polenta quente.",
+    "ingredients": [
+      {
+        "name": "Fubá fino",
+        "measure": "½ xícara"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "3 xícaras"
+      },
+      {
+        "name": "Champignon fresco",
+        "measure": "200 g"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Tomilho",
+        "measure": "1 colher de chá"
+      }
+    ]
+  },
+  {
+    "id": "900018",
+    "name": "Feijão branco com espinafre",
+    "categoryName": "Pratos",
+    "description": "Ensopado rápido de grãos macios com folhas verdes. Rende dois pratos.",
+    "image": "/receitas/900018.svg",
+    "instructions": "1. Pique o alho e refogue no azeite por 30 segundos em fogo médio.\n\n2. Junte o feijão e o caldo. Amasse alguns grãos e cozinhe por 8 minutos para engrossar.\n\n3. Acrescente as folhas de espinafre lavadas e picadas e cozinhe por mais 3 minutos até murchar.",
+    "ingredients": [
+      {
+        "name": "Feijão-branco cozido",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Espinafre",
+        "measure": "2 xícaras"
+      },
+      {
+        "name": "Alho",
+        "measure": "2 dentes"
+      },
+      {
+        "name": "Azeite",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Caldo de legumes",
+        "measure": "1 xícara"
+      }
+    ]
+  },
+  {
+    "id": "900019",
+    "name": "Banana com cacau e aveia",
+    "categoryName": "Doces",
+    "description": "Duas taças cremosas com uma camada de aveia dourada.",
+    "image": "/receitas/900019.svg",
+    "instructions": "1. Toste a aveia em fogo baixo por 3 minutos, mexendo sempre. Misture a canela à aveia e deixe esfriar.\n\n2. Descasque e amasse bem as bananas. Peneire o cacau sobre elas e misture.\n\n3. Divida em duas taças, gele por 15 minutos e cubra com a aveia na hora de servir.",
+    "ingredients": [
+      {
+        "name": "Banana madura",
+        "measure": "2 unidades"
+      },
+      {
+        "name": "Cacau em pó",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Aveia em flocos",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Canela",
+        "measure": "1 pitada"
+      }
+    ]
+  },
+  {
+    "id": "900020",
+    "name": "Maçã de forno com nozes",
+    "categoryName": "Doces",
+    "description": "Metades assadas com recheio crocante e caldo de laranja. Serve dois.",
+    "image": "/receitas/900020.svg",
+    "instructions": "1. Aqueça o forno a 190 °C. Corte as maçãs ao meio e retire o miolo formando pequenas cavidades.\n\n2. Coloque as metades em uma travessa, recheie as cavidades com nozes e canela e despeje o suco no fundo.\n\n3. Asse por 25 a 35 minutos até a polpa ficar macia. Regue com o caldo da travessa.",
+    "ingredients": [
+      {
+        "name": "Maçã",
+        "measure": "2 unidades"
+      },
+      {
+        "name": "Nozes picadas",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Canela",
+        "measure": "½ colher de chá"
+      },
+      {
+        "name": "Suco de laranja",
+        "measure": "½ xícara"
+      }
+    ]
+  },
+  {
+    "id": "900021",
+    "name": "Creme de coco com maracujá",
+    "categoryName": "Doces",
+    "description": "Creme gelado em duas camadas, com cobertura azedinha. Rende duas taças.",
+    "image": "/receitas/900021.svg",
+    "instructions": "1. Dissolva o amido no leite de coco frio. Misture 1 colher de sopa de açúcar e leve ao fogo médio mexendo até ferver.\n\n2. Cozinhe por mais 2 minutos sem parar de mexer. Divida em duas taças resistentes ao calor.\n\n3. Ferva a polpa com o açúcar restante por 3 minutos. Deixe amornar, cubra o creme e refrigere por 2 horas.",
+    "ingredients": [
+      {
+        "name": "Leite de coco",
+        "measure": "250 ml"
+      },
+      {
+        "name": "Amido de milho",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Açúcar",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Polpa de maracujá",
+        "measure": "½ xícara"
+      }
+    ]
+  },
+  {
+    "id": "900022",
+    "name": "Pera ao chá de hibisco",
+    "categoryName": "Doces",
+    "description": "Duas peras cozidas em infusão rubra com especiarias.",
+    "image": "/receitas/900022.svg",
+    "instructions": "1. Ferva a água e apague o fogo. Deixe o hibisco em infusão por 5 minutos e coe.\n\n2. Descasque as peras, corte ao meio e retire as sementes. Coloque as metades em uma panela pequena com chá, açúcar e canela.\n\n3. Cozinhe em fogo baixo por 20 minutos, virando na metade, até ficarem macias. Descarte a canela e sirva com a calda.",
+    "ingredients": [
+      {
+        "name": "Pera firme",
+        "measure": "2 unidades"
+      },
+      {
+        "name": "Água",
+        "measure": "500 ml"
+      },
+      {
+        "name": "Hibisco seco culinário",
+        "measure": "1 colher de sopa"
+      },
+      {
+        "name": "Açúcar",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Canela em pau",
+        "measure": "1 unidade"
+      }
+    ]
+  },
+  {
+    "id": "900023",
+    "name": "Arroz-doce de limão",
+    "categoryName": "Doces",
+    "description": "Arroz cremoso com raspas cítricas e baunilha. Serve dois.",
+    "image": "/receitas/900023.svg",
+    "instructions": "1. Misture o leite, o arroz e o açúcar em uma panela de fundo grosso.\n\n2. Aqueça até levantar fervura e cozinhe em fogo baixo por 15 minutos, mexendo para não grudar, até o caldo engrossar.\n\n3. Desligue e acrescente baunilha e raspas sem a parte branca. Divida em potinhos e sirva morno.",
+    "ingredients": [
+      {
+        "name": "Arroz cozido sem sal",
+        "measure": "1 xícara"
+      },
+      {
+        "name": "Leite",
+        "measure": "400 ml"
+      },
+      {
+        "name": "Açúcar",
+        "measure": "2 colheres de sopa"
+      },
+      {
+        "name": "Raspas de limão",
+        "measure": "1 colher de chá"
+      },
+      {
+        "name": "Extrato de baunilha",
+        "measure": "½ colher de chá"
+      }
+    ]
+  },
+  {
+    "id": "900024",
+    "name": "Morango com farofa de amendoim",
+    "categoryName": "Doces",
+    "description": "Duas taças de fruta fresca, iogurte e crocante caseiro.",
+    "image": "/receitas/900024.svg",
+    "instructions": "1. Higienize e seque os morangos, retire os cabinhos e corte em quartos.\n\n2. Quebre o amendoim em pedaços pequenos e misture os pedaços com o açúcar mascavo.\n\n3. Alterne camadas de fruta e iogurte em duas taças. Espalhe o crocante por cima e sirva logo.",
+    "ingredients": [
+      {
+        "name": "Morango",
+        "measure": "200 g"
+      },
+      {
+        "name": "Iogurte natural",
+        "measure": "170 g"
+      },
+      {
+        "name": "Amendoim torrado sem sal",
+        "measure": "3 colheres de sopa"
+      },
+      {
+        "name": "Açúcar mascavo",
+        "measure": "1 colher de chá"
+      }
+    ]
+  }
+]

@@ -1,76 +1,67 @@
-import axios from 'axios';
+import * as catalog from '../database/catalog';
+import type { Recipe } from '../generated/prisma/client';
+import { HttpError } from '../http';
+import { pagination, result } from '../pagination';
 
-const API_BASE = 'https://www.themealdb.com/api/json/v1/1';
-
-/**
- * Serviço responsável pela interação com a API externa TheMealDB.
- * Atua como um agregador e formatador de dados para o frontend.
- */
-
-/**
- * Busca uma lista de refeições com base em um termo de pesquisa.
- * Se a query for vazia, a API externa retorna um conjunto padrão ou nulo dependendo do endpoint.
- * * @param {string} query - O termo de busca (opcional).
- * @returns {Promise<any[]>} Array de objetos de refeição.
- * @throws {Error} Erro de Gateway se a API externa falhar.
- */
-export const getMeals = async (query: string = '') => {
+async function read<T>(fn: () => Promise<T>): Promise<T> {
   try {
-    const response = await axios.get(`${API_BASE}/search.php?s=${query}`);
-    return response.data.meals || [];
+    return await fn();
   } catch (error) {
-    console.error(`Erro ao buscar refeições com query "${query}":`, error);
-    throw new Error('Timeout ou erro no Gateway da API Externa');
+    if (error instanceof HttpError) throw error;
+    const code = (error as { code?: string })?.code;
+    if (code === 'P2024' || code === 'P1008')
+      throw new HttpError(504, 'O catálogo demorou para responder.');
+    throw new HttpError(503, 'Catálogo indisponível. Tente novamente.');
   }
-};
-
-/**
- * Recupera todas as categorias de refeições disponíveis na API externa.
- * Utilizado para popular filtros no frontend.
- * * @returns {Promise<any[]>} Lista de categorias (ex: Beef, Chicken, Vegan).
- */
-export const getCategories = async () => {
-  try {
-    const response = await axios.get(`${API_BASE}/list.php?c=list`);
-    return response.data.meals || [];
-  } catch (error) {
-    console.error('Erro ao buscar categorias:', error);
-    throw new Error('Timeout ou erro no Gateway da API Externa');
-  }
-};
-
-/**
- * Filtra as refeições por uma categoria específica.
- * * @param {string} category - O nome da categoria (ex: 'Seafood').
- * @returns {Promise<any[]>} Lista de refeições pertencentes à categoria.
- */
-export const filterByCategory = async (category: string) => {
-  try {
-    const response = await axios.get(`${API_BASE}/filter.php?c=${category}`);
-    return response.data.meals || [];
-  } catch (error) {
-    console.error(`Erro ao filtrar pela categoria "${category}":`, error);
-    throw new Error('Timeout ou erro no Gateway da API Externa');
-  }
-};
-
-/**
- * Busca os detalhes completos de uma refeição pelo seu ID.
- * * @param {string} id - O ID da refeição (ex: 52772).
- * @returns {Promise<any>} Objeto com os detalhes da refeição ou null se não encontrar.
- */
-export const getMealById = async (id: string) => {
-  try {
-    const response = await axios.get(`${API_BASE}/lookup.php?i=${id}`);
-    const meals = response.data.meals;
-    
-    if (!meals || meals.length === 0) {
-      throw new Error('Refeição não encontrada');
-    }
-
-    return meals[0];
-  } catch (error) {
-    console.error(`Erro ao buscar refeição com ID "${id}":`, error);
-    throw new Error('Timeout ou erro no Gateway da API Externa');
-  }
-};
+}
+function field(s: string) {
+  if (typeof s !== 'string' || !s.trim() || s.length > 191)
+    throw new HttpError(503, 'Dados de catálogo inválidos.');
+  return s;
+}
+function card(row: Recipe) {
+  if (!/^\d{1,12}$/.test(row.id) || row.image !== `/receitas/${row.id}.svg`)
+    throw new HttpError(503, 'Receita inválida.');
+  return {
+    idMeal: row.id,
+    strMeal: field(row.name),
+    strCategory: field(row.categoryName),
+    strArea: 'Brasil',
+    strMealThumb: row.image,
+    strDescription: row.description,
+    strTags: field(row.categoryName),
+  };
+}
+export function getMeals(search: string, page?: unknown, category?: string) {
+  const window = page === undefined ? undefined : pagination(page);
+  return read(async () =>
+    result(page, (await catalog.rows(search, category, window)).map(card)),
+  );
+}
+export const getCategories = () =>
+  read(async () =>
+    (await catalog.categories()).map(({ name }) => ({
+      strCategory: field(name),
+    })),
+  );
+export const filterByCategory = (category: string, page?: unknown) =>
+  getMeals('', page, category);
+export const getMealById = (id: string) =>
+  read(async () => {
+    const row = await catalog.detail(id);
+    if (!row) throw new HttpError(404, 'Receita não encontrada.');
+    if (
+      row.id !== id ||
+      !row.instructions?.trim() ||
+      !row.description?.trim() ||
+      !row.ingredients.length ||
+      row.ingredients.length > 20
+    )
+      throw new HttpError(503, 'Detalhe inválido.');
+    const fields: Record<string, string> = {};
+    row.ingredients.forEach(({ name, measure }, i) => {
+      fields[`strIngredient${i + 1}`] = field(name);
+      fields[`strMeasure${i + 1}`] = field(measure);
+    });
+    return { ...card(row), strInstructions: row.instructions, ...fields };
+  });

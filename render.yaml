@@ -1,0 +1,24 @@
+# Prévia local. Importar o Blueprint já é uma ação remota; exige aprovação.
+services:
+  - type: web
+    name: smartcook-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    autoDeployTrigger: "off"
+    healthCheckPath: /ready
+    buildCommand: >-
+      npm ci --include=dev --ignore-scripts --strict-peer-deps &&
+      npm run generate && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "24.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false

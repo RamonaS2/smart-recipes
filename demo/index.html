@@ -1,0 +1,44 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>SmartCook · Cozinha de demonstração</title>
+<style>
+body{background:#fff9ef;color:#402019;font:17px/1.5 Arial,sans-serif;margin:4vh auto;padding:0 5vw;max-width:800px}
+h1,h2{font-family:Georgia,serif;color:#436331;margin:.4em 0}span{color:#9b3927}
+input,button{font:inherit;accent-color:#436331}button,input[type=search]{padding:.6em .8em;border-radius:12px;border:1px solid #9b3927;color:#792816;background:white;max-width:100%}
+button,summary,label{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#9b3927}button:disabled{color:#555;background:#eee;border-color:#777;cursor:default}
+details{border-top:1px solid #cebba8;padding:1em 0}summary{font:bold 1.3em/2 Georgia,serif}label{display:block;padding:.65em 0}input[type=checkbox]{width:20px;height:20px;vertical-align:middle}section{margin:1em 0}button{margin:.25em .4em .25em 0}:focus-visible{outline:3px solid #436331;outline-offset:3px}
+</style><main><h1>Smart<span>Cook</span></h1>
+Demonstração offline · Receitas fictícias. Sem conta. Recarregar reinicia a cozinha.
+<label for="busca">O que vamos preparar?</label><input id="busca" type="search" placeholder="Ex.: arroz">
+<button id="filtro" aria-pressed="false">Só favoritas</button>
+<section aria-label="Catálogo"></section><p role="status"></p>
+<h2>Histórico de preparo</h2><ol></ol></main>
+<script>
+const receitas = [
+ ['Sopa de abóbora','300 g de abóbora','1 xícara de caldo','Cozinhe a abóbora em cubos no caldo até amaciar. Amasse e misture.'],
+ ['Arroz com ervas','1 xícara de arroz cozido','1 colher de salsa','Aqueça o arroz. Desligue o fogo e misture a salsa picada.'],
+ ['Maçã com canela','1 maçã','1 pitada de canela','Fatie a maçã e polvilhe a canela. Asse até amaciar.']
+];
+const q = selector => document.querySelector(selector);
+const busca = q('#busca'), filtro = q('#filtro');
+const cards = receitas.map(([nome,a,b,modo]) => {
+ const card = document.createElement('details');
+ card.innerHTML = `<summary>${nome}</summary><button aria-pressed="false">Favoritar</button><p>${modo}</p><label><input type="checkbox"> ${a}</label><label><input type="checkbox"> ${b}</label><button disabled>Concluir preparo</button>`;
+ const [fav, terminar] = card.querySelectorAll('button');
+ fav.onclick = () => { fav.ariaPressed = String(fav.ariaPressed !== 'true'); atualizar(); };
+ card.onchange = () => { terminar.disabled = card.querySelectorAll(':checked').length !== 2; };
+ terminar.onclick = () => {
+   const item = document.createElement('li'); item.textContent = nome; q('ol').prepend(item);
+   card.querySelectorAll('input').forEach(x => x.checked = false);
+   terminar.disabled = true; card.open = false; q('[role=status]').textContent = nome + ' no histórico.';
+ };
+ q('section').append(card); return card;
+});
+function atualizar(){
+ cards.forEach((c,i) => c.hidden = !receitas[i][0].toLowerCase().includes(busca.value.trim().toLowerCase()) || (filtro.ariaPressed === 'true' && c.querySelector('button').ariaPressed !== 'true'));
+ q('[role=status]').textContent = cards.every(c => c.hidden) ? 'Nenhuma receita encontrada.' : '';
+}
+busca.oninput = atualizar;
+filtro.onclick = () => { filtro.ariaPressed = String(filtro.ariaPressed !== 'true'); atualizar(); };
+</script></html>
