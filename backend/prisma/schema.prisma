@@ -1,11 +1,12 @@
 generator client {
-  provider = "prisma-client-js"
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
 }
 
 // Mudamos o provider para mysql
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
 }
 
 // Tabela de Usuários
@@ -14,43 +15,79 @@ model User {
   email           String           @unique
   password        String
   favoriteRecipes FavoriteRecipe[] // Relacionamento: 1 usuário tem vários favoritos
-  doneRecipes     DoneRecipe[]     // Relacionamento: 1 usuário tem várias concluídas
+  doneRecipes     DoneRecipe[] // Relacionamento: 1 usuário tem várias concluídas
   createdAt       DateTime         @default(now())
 }
 
 // Tabela de Receitas Favoritas
 model FavoriteRecipe {
-  id          String   @id @default(uuid())
-  recipeId    String   // O ID da receita lá na API externa (ex: 52772)
-  type        String   // 'meal' ou 'drink'
+  id          String  @id @default(uuid())
+  legacyId    String?
+  recipeId    String?
+  recipe      Recipe? @relation(fields: [recipeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  type        String // 'meal' ou 'drink'
   nationality String?
   category    String?
   name        String
   image       String
-  
-  // Relacionamento com o Usuário
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  
-  createdAt   DateTime @default(now())
 
+  // Relacionamento com o Usuário
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, legacyId])
+  @@unique([userId, recipeId])
   // Regra: O mesmo usuário não pode favoritar a mesma receita duas vezes
-  @@unique([userId, recipeId]) 
+  @@index([recipeId])
 }
 
 // Tabela de Receitas Concluídas
 model DoneRecipe {
   id          String   @id @default(uuid())
-  recipeId    String
+  legacyId    String?
+  recipeId    String?
+  recipe      Recipe?  @relation(fields: [recipeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
   type        String
   nationality String?
   category    String?
   name        String
   image       String
-  tags        String?  // Vamos salvar as tags separadas por vírgula
+  tags        String? // Vamos salvar as tags separadas por vírgula
   doneDate    DateTime @default(now())
-  
+
   // Relacionamento com o Usuário
-  userId      String
-  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([recipeId])
+}
+
+model Category {
+  name    String   @id
+  recipes Recipe[]
+}
+
+model Recipe {
+  id           String           @id
+  name         String           @unique
+  categoryName String
+  category     Category         @relation(fields: [categoryName], references: [name])
+  description  String           @db.Text
+  instructions String           @db.Text
+  image        String
+  ingredients  Ingredient[]
+  favorites    FavoriteRecipe[]
+  history      DoneRecipe[]
+}
+
+model Ingredient {
+  recipeId String
+  position Int
+  name     String
+  measure  String
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+
+  @@id([recipeId, position])
 }

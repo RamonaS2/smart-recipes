@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img">
+<title>Banana com cacau e aveia</title>
+<defs>
+<pattern id="weave" width="38" height="38" patternUnits="userSpaceOnUse"><rect width="38" height="38" fill="#7d4955"/><path stroke="white" opacity=".22" stroke-width="12" d="M0 9h38M9 0v38"/></pattern>
+<radialGradient id="dish"><stop stop-color="#f9e4a3"/><stop offset="1" stop-color="#76432b"/></radialGradient>
+<path id="leaf" d="M0 0Q-3 -30 37 -22Q30 10 0 0" fill="#497b3a"/><g id="sprig"><use href="#leaf"/><use href="#leaf" transform="scale(-.8 1)"/><path stroke="#acc252" stroke-width="2" fill="none" d="M-20 -14L0 1L25 -15"/></g>
+</defs>
+<rect width="640" height="440" fill="#f4c9b9"/>
+<g transform="rotate(-19 120 220)"><rect x="10" y="-80" width="216" height="620" rx="6" fill="url(#weave)"/></g>
+<g transform="translate(320 220)">
+<g transform="translate(206 0) rotate(9)"><rect x="-10" y="-65" width="20" height="216" rx="10" fill="#968277"/><rect x="-10" y="-70" width="16" height="216" rx="8" fill="#faf3e1"/><ellipse cy="-85" rx="33" ry="52" fill="#fff7e6"/><ellipse cy="-88" rx="26" ry="43" fill="#c4baad"/></g>
+<circle cx="6" cy="10" r="176" fill="#572d1a" opacity=".22"/><circle r="176" fill="#fffbee"/><circle r="164" fill="none" stroke="#7d4955" stroke-width="3" stroke-dasharray="3 7"/><circle r="145" fill="#d5b894"/><circle cy="3" r="141" fill="url(#dish)"/>
+<path d="M-103 -22C-86 -150 132 -107 97 24S-110 87 -61 -6S90 -9 25 25" fill="none" stroke="#fff2cc" opacity=".66" stroke-linecap="round" stroke-width="10"/>
+<g transform="translate(41 88) rotate(122)" fill="#e6b673"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(90 -28) rotate(245)" fill="#76432b"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(-59 16) rotate(354)" fill="#e6b673"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(-44 87) rotate(120)" fill="#76432b"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(8 102) rotate(259)" fill="#f9e4a3"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(41 -104) rotate(110)" fill="#e6b673"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(-3 9) rotate(112)" fill="#e6b673"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-13 -86) rotate(293)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-9 61) rotate(155)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(62 54) rotate(74)" fill="#f9e4a3"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-38 -86) rotate(97)" fill="#76432b"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-64 -85) rotate(208)" fill="#76432b"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-38 5) rotate(103)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-6 109) rotate(278)" fill="#f9e4a3"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(39 24) rotate(250)" fill="#76432b"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(0 36) rotate(104)" fill="#e6b673"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-73 -77) rotate(348)" fill="#f9e4a3"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-116 -20) rotate(352)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(61 -55) rotate(92)" fill="#e6b673"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-54 31) rotate(348)" fill="#e6b673"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(-44 53) rotate(312)" fill="#f9e4a3"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(67 -41) rotate(277)" fill="#f9e4a3"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(89 10) rotate(83)" fill="#76432b"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-7 -96) rotate(2)" fill="#e6b673"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-102 -37) rotate(51)" fill="#f9e4a3"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(12 -104) rotate(206)" fill="#e6b673"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-63 -52) rotate(77)" fill="#e6b673"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(50 93) rotate(321)" fill="#e6b673"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(-105 3) rotate(180)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-49 -12) rotate(77)" fill="#f9e4a3"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-3 33) rotate(357)" fill="#f9e4a3"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(14 114) rotate(300)" fill="#76432b"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(63 27) rotate(136)" fill="#f9e4a3"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(-15 -74) rotate(262)" fill="#e6b673"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-7 -119) rotate(139)" fill="#76432b"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(8 -24) rotate(205)" fill="#e6b673"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(54 34) rotate(69)" fill="#e6b673"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(-35 -70) rotate(167)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-42 -96) rotate(238)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-50 -24) rotate(239)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(46 -15) rotate(47)" fill="#f9e4a3"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-57 66) rotate(251)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(11 -84) rotate(206)" fill="#e6b673"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(-37 97) rotate(331)" fill="#f9e4a3"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(44 111) rotate(42)" fill="#76432b"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-38 -61) rotate(295)" fill="#76432b"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(-11 58) rotate(330)" fill="#76432b"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(42 5) rotate(228)" fill="#f9e4a3"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(77 8) rotate(262)" fill="#f9e4a3"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-5 44) rotate(313)" fill="#e6b673"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-62 -54) rotate(310)" fill="#f9e4a3"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(23 -82) rotate(232)" fill="#f9e4a3"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(30 -94) rotate(316)" fill="#f9e4a3"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(35 88) rotate(291)" fill="#f9e4a3"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(116 17) rotate(120)" fill="#e6b673"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-92 57) rotate(14)" fill="#76432b"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(-57 -16) rotate(354)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-54 5) rotate(165)" fill="#e6b673"><ellipse rx="8" ry="4"/></g>
+<g transform="translate(-5 65) rotate(193)" fill="#76432b"><ellipse rx="9" ry="4"/></g>
+<g transform="translate(-70 -74) rotate(351)" fill="#f9e4a3"><ellipse rx="7" ry="4"/></g>
+<g transform="translate(-109 -27) rotate(109)" fill="#e6b673"><ellipse rx="3" ry="4"/></g>
+<g transform="translate(-55 -87) rotate(74)" fill="#f9e4a3"><ellipse rx="6" ry="4"/></g>
+<g transform="translate(76 34) rotate(178)" fill="#e6b673"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-111 16) rotate(77)" fill="#e6b673"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(-39 67) rotate(18)" fill="#76432b"><ellipse rx="5" ry="4"/></g>
+<g transform="translate(15 56) rotate(314)" fill="#76432b"><ellipse rx="4" ry="4"/></g>
+<g transform="translate(-66 -22) rotate(-25)"><ellipse rx="31" ry="42" fill="#f9e4a3" stroke="#e6b673" stroke-width="6"/><path d="M-12 0l8 4m14 -14l-4 7" stroke="#e6b673" stroke-width="5"/></g><g transform="translate(0 0) rotate(-25)"><ellipse rx="31" ry="42" fill="#f9e4a3" stroke="#e6b673" stroke-width="6"/><path d="M-12 0l8 4m14 -14l-4 7" stroke="#e6b673" stroke-width="5"/></g><g transform="translate(66 22) rotate(-25)"><ellipse rx="31" ry="42" fill="#f9e4a3" stroke="#e6b673" stroke-width="6"/><path d="M-12 0l8 4m14 -14l-4 7" stroke="#e6b673" stroke-width="5"/></g><use href="#sprig" transform="rotate(630) scale(1.3)"/><use href="#sprig" transform="translate(-28 54) rotate(160) scale(.55)"/><use href="#sprig" transform="translate(75 -54) rotate(35) scale(.65)"/><use href="#sprig" transform="translate(-235 -115) rotate(25) scale(1.4)"/></g></svg>

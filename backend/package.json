@@ -2,17 +2,21 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts"
+    "dev": "npm run build && npm start",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "test": "node --test test/*.test.cjs",
+    "generate": "prisma generate",
+    "seed": "node prisma/seed.cjs"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@prisma/client": "^5.22.0",
-    "axios": "^1.13.5",
+    "@prisma/adapter-mariadb": "7.10.1",
+    "@prisma/client": "7.10.1",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
@@ -22,10 +26,20 @@
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
-    "@types/node": "^25.0.9",
-    "eslint": "^9.39.2",
-    "prisma": "^5.22.0",
-    "ts-node-dev": "^2.0.0",
+    "@types/node": "24.19.5",
+    "prisma": "7.10.1",
     "typescript": "^5.9.3"
+  },
+  "private": true,
+  "engines": {
+    "node": "24.x"
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "prisma": {
+      "mysql2": "3.27.0"
+    }
   }
 }

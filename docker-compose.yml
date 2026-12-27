@@ -1,17 +1,15 @@
 version: '3.3'
-
 services:
   db:
-    image: mysql:8.0
-    container_name: smart_cook_mysql
-    restart: always
+    image: mysql@sha256:40cbe63f35f4ebcf8261d4bf3eceabce8a7d0043fef38b36315206a0c91a60ea
     environment:
-      MYSQL_ROOT_PASSWORD: root_password_123
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?defina uma senha efêmera}
       MYSQL_DATABASE: smart_cook_db
+      MYSQL_USER: smartcook
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?defina outra senha efêmera}
     ports:
-      - "3307:3306"
+      - '127.0.0.1:3307:3306'
     volumes:
       - mysql_data:/var/lib/mysql
-
 volumes:
   mysql_data:

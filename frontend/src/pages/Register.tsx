@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import Icon from '../components/Icon';
+import WaitNotice from '../components/WaitNotice';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { registerRequest } from '../services/authService';
+import { cancelLogin, registerRequest } from '../services/authService';
 
 /**
  * Componente da tela de Cadastro.
@@ -13,13 +15,15 @@ function Register() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  
+
   const navigate = useNavigate();
+  useEffect(() => cancelLogin, []);
 
   const isEmailValid = /\S+@\S+\.\S+/.test(email);
-  const isPasswordValid = password.length >= 6;
+  const isPasswordValid = password.length >= 12;
   const doPasswordsMatch = password === confirmPassword && password !== '';
-  const isButtonDisabled = !(isEmailValid && isPasswordValid && doPasswordsMatch) || isLoading;
+  const isButtonDisabled =
+    !(isEmailValid && isPasswordValid && doPasswordsMatch) || isLoading;
 
   /**
    * Manipula a submissão do formulário de registro.
@@ -27,30 +31,33 @@ function Register() {
    */
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (isButtonDisabled) return;
     setError('');
     setIsLoading(true);
 
     try {
-      const data = await registerRequest(email, password);
-      
-      localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify({ email }));
-      
+      await registerRequest(email, password);
       navigate('/meals');
-    } catch (err: any) {
-      setError(err.message || 'Erro ao conectar com o servidor.');
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : 'Erro ao conectar com o servidor.',
+      );
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-cream text-charcoal font-sans p-4">
+    <div
+      role="main"
+      className="min-h-screen flex items-center justify-center bg-cream text-charcoal font-sans p-4"
+    >
       <div className="bg-white p-8 sm:p-10 rounded-3xl shadow-xl w-full max-w-md border border-sand">
-        
         <div className="flex flex-col items-center mb-8">
           <div className="bg-primary/20 p-4 rounded-full mb-4">
-            <span className="text-4xl">📝</span>
+            <span className="text-4xl">
+              <Icon name="user" />
+            </span>
           </div>
           <h1 className="text-3xl font-extrabold text-charcoal tracking-tight text-center">
             Criar <span className="text-primary">Conta</span>
@@ -59,45 +66,72 @@ function Register() {
             Junte-se à nossa cozinha inteligente.
           </p>
         </div>
-        
+
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-          
+          {isLoading && <WaitNotice />}
           {error && (
-            <div className="bg-red-50 border-l-4 border-red-400 p-3 rounded text-sm text-red-600 flex items-center gap-2">
-              <span>⚠️</span> {error}
+            <div
+              role="alert"
+              className="bg-red-50 border-l-4 border-red-800 p-3 rounded text-sm text-red-800 flex items-center gap-2"
+            >
+              <span>Aviso:</span> {error}
             </div>
           )}
 
           <div className="group">
-            <label className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1">Email</label>
+            <label
+              htmlFor="email"
+              className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1"
+            >
+              E-mail
+            </label>
             <input
+              id="email"
+              autoComplete="email"
+              maxLength={191}
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="ex: chef@master.com"
-              className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-charcoal placeholder-gray-300"
+              placeholder="chef@exemplo.com"
+              className="w-full p-4 bg-gray-50 border border-[#78816e] rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-shadow text-charcoal placeholder:text-[#555b64]"
             />
           </div>
 
           <div className="group">
-            <label className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1">Senha</label>
+            <label
+              htmlFor="password"
+              className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1"
+            >
+              Senha
+            </label>
             <input
+              id="password"
+              autoComplete="new-password"
+              maxLength={128}
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Mínimo 6 caracteres"
-              className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-charcoal placeholder-gray-300"
+              placeholder="Mínimo 12 caracteres"
+              className="w-full p-4 bg-gray-50 border border-[#78816e] rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-shadow text-charcoal placeholder:text-[#555b64]"
             />
           </div>
 
           <div className="group">
-            <label className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1">Confirmar Senha</label>
+            <label
+              htmlFor="confirm"
+              className="block text-xs font-bold text-gray-500 uppercase mb-1 ml-1"
+            >
+              Confirmar Senha
+            </label>
             <input
+              id="confirm"
+              autoComplete="new-password"
+              maxLength={128}
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               placeholder="Repita a senha"
-              className="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all text-charcoal placeholder-gray-300"
+              className="w-full p-4 bg-gray-50 border border-[#78816e] rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-shadow text-charcoal placeholder:text-[#555b64]"
             />
           </div>
 
@@ -105,10 +139,11 @@ function Register() {
             type="submit"
             disabled={isButtonDisabled}
             className={`
-              mt-4 w-full py-4 rounded-xl font-bold text-lg shadow-md transition-all duration-300
-              ${isButtonDisabled 
-                ? 'bg-gray-200 text-gray-400 cursor-not-allowed shadow-none' 
-                : 'bg-primary text-white hover:bg-primary-dark hover:shadow-lg hover:-translate-y-1 active:translate-y-0'
+              mt-4 w-full py-4 rounded-xl font-bold text-lg shadow-md transition-shadow border border-[#9b3927] disabled:border-gray-500
+              ${
+                isButtonDisabled
+                  ? 'bg-gray-200 text-gray-700 cursor-not-allowed shadow-none'
+                  : 'bg-primary text-white hover:bg-primary-dark hover:shadow-lg hover:-translate-y-1 active:translate-y-0'
               }
             `}
           >
@@ -119,7 +154,7 @@ function Register() {
         <div className="mt-6 text-center">
           <p className="text-sm text-gray-500">
             Já tem uma conta?{' '}
-            <button 
+            <button
               onClick={() => navigate('/')}
               className="text-secondary font-bold hover:underline"
             >
@@ -127,7 +162,6 @@ function Register() {
             </button>
           </p>
         </div>
-
       </div>
     </div>
   );
