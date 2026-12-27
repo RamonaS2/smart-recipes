@@ -7,8 +7,12 @@ Escolha uma receita, salve nos favoritos e marque as porções durante o preparo
 ## Como os dados circulam
 
 - **Navegador:** React 19.3.1, React Router DOM 7.18.8, Tailwind CSS 3.4.19 e Vite 7.3.8. O progresso por receita fica em `sessionStorage`, sem sincronização entre dispositivos.
-- **API:** Node.js 24.14.1, Express 5.3.0 e TypeScript 5.9.3. A API consulta o catálogo próprio no MySQL, autentica a conta e limita as coleções ao titular. A sessão assinada dura 30 minutos.
+- **API:** Node.js 24.24.0, Express 5.3.0 e TypeScript 5.9.3. A API consulta o catálogo próprio no MySQL, autentica a conta e limita as coleções ao titular. A sessão assinada dura 30 minutos.
 - **Persistência:** Prisma Client e CLI 7.10.1 com adaptador MariaDB 7.10.1, driver 3.5.4 e MySQL 8.4.13. Um favorito por conta e receita; o histórico permite repetir a receita. Cada página traz até 12 itens.
+
+## Privacidade da demonstração
+
+O [aviso proposto](docs/privacidade.md) e o [procedimento manual](docs/exclusao.md) aguardam aprovação. Não abra o cadastro ao público antes de definir o contato e apresentar o aviso no formulário.
 
 ## Executar e avaliar
 
