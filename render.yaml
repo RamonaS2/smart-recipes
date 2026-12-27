@@ -13,7 +13,7 @@ services:
     startCommand: npm start
     envVars:
       - key: NODE_VERSION
-        value: "24.14.1"
+        value: "24.24.0"
       - key: NODE_ENV
         value: production
       - key: FRONTEND_ORIGIN

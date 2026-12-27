@@ -1,6 +1,6 @@
 # Reproduzir o teste integrado
 
-Ambiente exercitado: Linux, Node 24.14.1, npm 11.11.0, Chromium com Playwright 1.59.1 e axe-core 4.11.1. Use somente executor descartável supervisionado, sem acesso externo, sem montagens do host e com usuário não privilegiado. Não execute os testes no banco persistente do Compose.
+Ambiente exercitado: Linux, Node 24.24.0, npm 11.21.3, Chromium com Playwright 1.59.1 e axe-core 4.11.1. Use somente executor descartável supervisionado, sem acesso externo, sem montagens do host e com usuário não privilegiado. Não execute os testes no banco persistente do Compose.
 
 1. Disponibilize o cache npm dos dois locks, Chromium e os motores do Prisma compatíveis previamente validados. Configure `PRISMA_SCHEMA_ENGINE_BINARY` com o caminho do schema engine da CLI 7.10.1 (`d1b3f377ca835d73fd50954a5e22128b9ebdd6b8`). O cliente usa o adaptador MariaDB e não depende do motor de consulta da versão 5. Crie `recipes_test` vazio em MySQL descartável no mesmo loopback.
 2. Exporte no executor as variáveis de [backend](../backend/.env.example) e [frontend](../frontend/.env.example), substituindo os marcadores. Gere um segredo aleatório efêmero de pelo menos 32 bytes. Não inclua segredos em `VITE_*`. O teste exige variáveis do processo, não apenas arquivos `.env`.
@@ -52,7 +52,7 @@ O [workflow](../.github/workflows/qualidade.yml) prevê PR para `main` e disparo
 
 ## Preparar um executor novo
 
-Use Node 24.14.1 e npm 11.11.0 como referência. A reprodução offline depende de cache e motores externos ao ZIP. Sem cache, somente em executor autorizado com acesso à rede, remova `--offline` do `npm ci` nos dois diretórios, deixe o Prisma obter os motores compatíveis durante `npm run generate` em vez de apontar para arquivos inexistentes e rode `node_modules/.bin/playwright install --with-deps chromium` em `frontend` num executor preparado para instalar dependências. Essa variante é a prevista na CI, não uma execução remota confirmada. Não misture os perfis.
+Use Node 24.24.0 e npm 11.21.3 como referência. A reprodução offline depende de cache e motores externos ao ZIP. Sem cache, somente em executor autorizado com acesso à rede, remova `--offline` do `npm ci` nos dois diretórios, deixe o Prisma obter os motores compatíveis durante `npm run generate` em vez de apontar para arquivos inexistentes e rode `node_modules/.bin/playwright install --with-deps chromium` em `frontend` num executor preparado para instalar dependências. Essa variante é a prevista na CI, não uma execução remota confirmada. Não misture os perfis.
 
 No laboratório, `DATABASE_URL` segue `mysql://USUARIO:SENHA@127.0.0.1:3306/recipes_test` com credenciais efêmeras codificadas para URL. Reserve uma instância vazia e exclusiva para este ensaio. As duas migrações estão em `backend/prisma/migrations/`; execute o seed após compilar o backend; não use `db push` como substituto. O teste deixa registros sintéticos; descarte o ambiente após o uso.
 
