@@ -1,7 +1,7 @@
 name: Smart Recipes
 'on':
   push:
-    branches: ['release/smartcook-006k1']
+    branches: [main, 'release/smartcook-006k1']
   workflow_dispatch:
   pull_request:
     branches: [main]
