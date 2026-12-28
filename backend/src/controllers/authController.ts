@@ -1,8 +1,10 @@
 import type { RequestHandler } from 'express';
-import { valid } from '../http';
+import { HttpError, valid } from '../http';
 import { registerUser, loginRequest } from '../services/authService';
 function credentials(register: boolean): RequestHandler {
   return async (req, res) => {
+    if (register && process.env.REGISTRATION_ENABLED !== 'true')
+      throw new HttpError(403, 'Cadastro desativado.');
     const { email, password } = req.body ?? {};
     valid(
       typeof email === 'string' &&

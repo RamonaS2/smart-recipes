@@ -10,6 +10,7 @@ assert.match(
   process.env.DATABASE_URL,
   /^mysql:\/\/[^/]*@127\.0\.0\.1:3306\/recipes_test$/,
 );
+process.env.REGISTRATION_ENABLED = 'true';
 const api = require('../../backend/dist/app').default;
 const firstMeal = 'Sopa de abóbora e gengibre';
 const server = api.listen(3001, '127.0.0.1');

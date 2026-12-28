@@ -16,6 +16,8 @@ services:
         value: "24.24.0"
       - key: NODE_ENV
         value: production
+      - key: REGISTRATION_ENABLED
+        value: "false"
       - key: FRONTEND_ORIGIN
         sync: false
       - key: DATABASE_URL
