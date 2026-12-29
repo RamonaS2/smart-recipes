@@ -1,4 +1,8 @@
-# Hospedagem Fullstack • plano não executado • 006-K.2
+# Hospedagem Fullstack
+
+**Estado atual:** [homologação remota com cadastro fechado](homologacao.md). O restante deste documento registra o plano anterior, não o estado dos serviços.
+
+## Plano histórico • 006-K.2
 
 **Publicação bloqueada.** Antes de abrir o cadastro, aprovar e exibir o [aviso de privacidade](privacidade.md), testar o canal e atribuir a rotina de expurgo. Na Vercel registrar a versão efetiva da série 24 e conferir as correções de segurança. No laboratório local com MySQL 8.4.13, as duas migrações ficaram em dia e o Prisma não detectou diferenças de esquema. Duas execuções do seed produziram dados idênticos (4 categorias, 24 receitas e 117 porções). Os 16 testes do backend, o fluxo Playwright, o TypeScript, o lint do frontend e os builds passaram.
 
