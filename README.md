@@ -1,5 +1,9 @@
 # SmartCook • Smart Recipes
 
+[Abrir o SmartCook](https://smartcook-ramonas2.vercel.app) · [Estado da API](https://smartcook-api-ramonas2.onrender.com/ready) · [Homologação remota](docs/homologacao.md)
+
+**Acesso restrito.** O cadastro público está desabilitado. Sem uma conta de teste, consulte as imagens abaixo ou explore o [catálogo em JSON](https://smartcook-api-ramonas2.onrender.com/meals).
+
 Escolha uma receita, salve nos favoritos e marque as porções durante o preparo. Ao concluir, a aplicação grava o evento no histórico da conta antes de limpar o checklist da aba.
 
 ![Catálogo do SmartCook com ilustrações próprias](docs/imagens/catalogo1440.png)
@@ -22,7 +26,7 @@ Comece pelo [laboratório](docs/laboratorio.md): instalação pelos dois lockfil
 
 Os 16 testes do backend passaram. O Playwright concluiu o fluxo em Chromium com o catálogo persistido, incluindo navegação por teclado e datas em UTC e São Paulo. TypeScript e builds passaram nos dois projetos, assim como o ESLint no frontend. As quatro auditorias npm (completa e de produção em cada projeto) não reportaram vulnerabilidades na revisão testada.
 
-O axe não reportou violações, mas o contraste ficou inconclusivo na segunda página do catálogo, no detalhe, no preparo e na conclusão. A [avaliação da 006-J.3](docs/qualidade.md) é histórica. **Publicação bloqueada:** faltam aprovação de segurança e homologação no destino. Veja o [roteiro de implantação](docs/hospedagem.md).
+O axe não reportou violações, mas o contraste ficou inconclusivo na segunda página do catálogo, no detalhe, no preparo e na conclusão. A [avaliação da 006-J.3](docs/qualidade.md) é histórica. A aplicação foi publicada para homologação restrita. Veja os [resultados e limites atuais](docs/homologacao.md).
 
 [Histórico em 1440 px](docs/imagens/historico1440.png) · [Favoritos em 1440 px](docs/imagens/favoritos1440.png) · [Perfil em 390 px](docs/imagens/perfil390.png)
 
