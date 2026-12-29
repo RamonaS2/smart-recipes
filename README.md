@@ -2,7 +2,7 @@
 
 [Abrir o SmartCook](https://smartcook-ramonas2.vercel.app) · [Estado da API](https://smartcook-api-ramonas2.onrender.com/ready) · [Homologação remota](docs/homologacao.md)
 
-**Acesso restrito.** O cadastro público está desabilitado. Sem uma conta de teste, consulte as imagens abaixo ou explore o [catálogo em JSON](https://smartcook-api-ramonas2.onrender.com/meals).
+**[Explorar sem conta](https://smartcook-ramonas2.vercel.app/meals)** · Busque receitas, filtre categorias e veja ingredientes e instruções. Favoritos, checklist e histórico exigem login. O cadastro público permanece fechado.
 
 Escolha uma receita, salve nos favoritos e marque as porções durante o preparo. Ao concluir, a aplicação grava o evento no histórico da conta antes de limpar o checklist da aba.
 
@@ -16,7 +16,7 @@ Escolha uma receita, salve nos favoritos e marque as porções durante o preparo
 
 ## Privacidade da demonstração
 
-O [aviso proposto](docs/privacidade.md) e o [procedimento manual](docs/exclusao.md) aguardam aprovação. Não abra o cadastro ao público antes de definir o contato e apresentar o aviso no formulário.
+Consulte o [aviso de privacidade](docs/privacidade.md), o [procedimento manual proposto](docs/exclusao.md) e os [controles de abertura e reversão](docs/acesso.md).
 
 ## Executar e avaliar
 

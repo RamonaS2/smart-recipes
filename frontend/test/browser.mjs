@@ -11,6 +11,7 @@ assert.match(
   /^mysql:\/\/[^/]*@127\.0\.0\.1:3306\/recipes_test$/,
 );
 process.env.REGISTRATION_ENABLED = 'true';
+process.env.ACCOUNT_DELETION_ENABLED = 'true';
 const api = require('../../backend/dist/app').default;
 const firstMeal = 'Sopa de abóbora e gengibre';
 const server = api.listen(3001, '127.0.0.1');
@@ -44,6 +45,8 @@ async function formCheck() {
   const fields = page.locator('form input');
   assert.ok(await page.locator('form button[type=submit]').isDisabled());
   await page.keyboard.press('Tab');
+  if (await page.getByRole('link', { name: 'Explorar sem conta' }).count())
+    await page.keyboard.press('Tab');
   assert.ok(
     await fields
       .first()
@@ -156,13 +159,32 @@ async function audit(name) {
   await page.screenshot({ path: `${name}.png`, animations: 'disabled' });
 }
 try {
-  await page.goto(root + '/meals');
+  // Instalar antes de criar a sessão: não trocar o relógio com timers ativos.
+  await page.clock.install();
+  await page.goto(root + '/');
+  await page.getByRole('link', { name: 'Explorar sem conta' }).click();
+  await page.getByText(firstMeal).waitFor();
+  assert.equal(await page.getByText('Perfil').count(), 0);
+  await audit('visitante');
+  await page.locator('[aria-label^="Ver Receita Completa"]').first().click();
+  await page.getByText('Modo de Preparo').waitFor();
+  assert.equal(await page.getByLabel('Favoritar receita').count(), 0);
+  assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+  await page.goto(root + '/meals/900001/in-progress');
+  await page.waitForURL(root + '/');
+  await page.goto(root + '/privacy');
+  await page
+    .getByRole('heading', { name: 'Privacidade no SmartCook' })
+    .waitFor();
+  await audit('privacidade');
+  await page.goto(root + '/profile');
   await page.waitForURL(root + '/');
   assert.equal(await page.title(), 'SmartCook');
   assert.match(await page.locator('body').innerText(), /SmartCook/);
   await formCheck();
   await audit('login');
   await page.goto(root + '/register');
+  await page.locator('form').waitFor();
   await formCheck();
   await audit('cadastro');
   const fields = page.locator('input');
@@ -492,10 +514,18 @@ try {
   await page.waitForURL('**/meals');
   assert.equal(publicBearer, false);
   const active = await page.evaluate(() => Object.entries(sessionStorage));
-  await page.clock.install();
+  assert.ok(active.some(([key]) => key === 'access'));
   await page.reload();
   await page.getByText(firstMeal).first().waitFor();
-  await page.clock.fastForward(31 * 60 * 1000);
+  await page.goto(root + '/profile');
+  await page.getByText('Excluir minha conta').waitFor();
+  await page.goto(root + '/meals');
+  await page.getByText(firstMeal).first().waitFor();
+  await page.clock.fastForward(28 * 60 * 1000);
+  assert.ok(await page.evaluate(() => !!sessionStorage.access));
+  assert.equal(page.url(), root + '/meals');
+  await page.clock.fastForward(3 * 60 * 1000);
+
   await page.waitForURL(root + '/');
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem('access')),
@@ -509,6 +539,21 @@ try {
   await page.waitForURL(root + '/');
   assert.equal(
     await page.evaluate(() => sessionStorage.getItem('email')),
+    null,
+  );
+  await page.clock.setFixedTime(new Date());
+  await page.goto(root + '/');
+  await fields.first().fill(email);
+  await fields.last().fill(pass);
+  await fields.last().press('Enter');
+  await page.waitForURL('**/meals');
+  await page.goto(root + '/profile');
+  await page.getByText('Excluir minha conta').click();
+  await page.getByLabel('Senha atual').fill(pass);
+  await page.getByRole('button', { name: 'Excluir definitivamente' }).click();
+  await page.waitForURL(root + '/');
+  assert.equal(
+    await page.evaluate(() => sessionStorage.getItem('access')),
     null,
   );
   assert.deepEqual(errors, []);

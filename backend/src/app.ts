@@ -6,7 +6,7 @@ import mealsRouter from './routes/mealsRouter';
 import favoriteRouter from './routes/favoriteRouter';
 import doneRouter from './routes/doneRouter';
 
-import { authenticate } from './services/authService';
+import { authenticate, eraseAccount } from './services/authService';
 import { HttpError, limit, trustedProxy } from './http';
 const origin = process.env.FRONTEND_ORIGIN;
 if (
@@ -35,7 +35,27 @@ app.use(
 );
 app.use(express.json({ limit: '12kb' }));
 
+app.get('/registration-status', (_req, res) => {
+  res.json({
+    enabled: process.env.REGISTRATION_ENABLED === 'true',
+    deletion: process.env.ACCOUNT_DELETION_ENABLED === 'true',
+  });
+});
 app.use('/login', limit(25), loginRouter);
+app.delete('/account', limit(5), authenticate, async (req, res) => {
+  if (process.env.ACCOUNT_DELETION_ENABLED !== 'true')
+    throw new HttpError(403, 'Exclusão indisponível.');
+  const { password } = req.body ?? {};
+  if (
+    typeof password !== 'string' ||
+    password.length < 12 ||
+    password.length > 128 ||
+    Object.keys(req.body).length !== 1
+  )
+    throw new HttpError(400, 'Informe apenas a senha atual.');
+  await eraseAccount(res.locals.userId, password);
+  res.sendStatus(204);
+});
 app.use('/meals', limit(100), mealsRouter);
 app.use('/favorites', authenticate, favoriteRouter);
 app.use('/done-recipes', authenticate, doneRouter);

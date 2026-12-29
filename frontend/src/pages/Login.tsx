@@ -1,10 +1,12 @@
+import { useRegistration } from '../services/useRegistration';
 import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { cancelLogin, loginRequest } from '../services/authService';
 
 function Login() {
+  const enabled = useRegistration();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -55,11 +57,20 @@ function Login() {
           <h1 className="text-4xl font-extrabold text-charcoal tracking-tight">
             Smart<span className="text-primary">Cook</span>
           </h1>
-          <p className="text-gray-400 text-sm mt-2 font-medium">
-            Sua cozinha, suas regras.
+          <p className="text-gray-700 text-sm mt-2 font-medium text-center">
+            Descubra receitas brasileiras, ingredientes e modos de preparo.
           </p>
         </div>
 
+        <Link
+          to="/meals"
+          className="block mb-2 text-center rounded-xl bg-green-800 text-white font-bold p-4 hover:bg-green-900"
+        >
+          Explorar sem conta
+        </Link>
+        <p className="text-sm text-center text-gray-700 mb-6">
+          Entre para salvar favoritos e acompanhar o preparo.
+        </p>
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {/* Mensagem de Erro */}
           {isLoading && <WaitNotice />}
@@ -136,23 +147,18 @@ function Login() {
           </button>
         </form>
 
-        {/* Link para Cadastro - ADICIONADO AQUI */}
-        <div className="mt-8 text-center space-y-4">
-          <p className="text-sm text-gray-500">
-            Ainda não tem uma conta?{' '}
-            <button
-              onClick={() => navigate('/register')}
-              className="text-secondary font-bold hover:underline"
-            >
+        <div className="mt-6 text-center space-y-3 text-sm text-gray-700">
+          {enabled && (
+            <Link to="/register" className="block font-bold underline">
               Cadastre-se
-            </button>
-          </p>
-
-          <p className="text-xs text-gray-400">© 2026 SmartCook</p>
+            </Link>
+          )}
+          <Link className="underline font-bold" to="/privacy">
+            Privacidade e dados
+          </Link>
         </div>
       </div>
     </div>
   );
 }
-
 export default Login;

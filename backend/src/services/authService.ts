@@ -19,7 +19,7 @@ const issue = (subject: string) => ({
 });
 let active = 0;
 async function derive(password: string, salt: string) {
-  if (active >= 3) throw new HttpError(503, 'Tente novamente em instantes.');
+  if (active >= 2) throw new HttpError(503, 'Tente novamente em instantes.');
   active++;
   try {
     return await new Promise<Buffer>((resolve, reject) =>
@@ -62,7 +62,28 @@ export async function loginRequest(email: string, password: string) {
     throw invalid();
   return issue(user.id);
 }
-export const authenticate: RequestHandler = (req, res, next) => {
+export async function eraseAccount(id: string, password: string) {
+  const user = await prisma.user.findUnique({ where: { id } });
+  const parts = /^scrypt1\$([a-f0-9]{32})\$([A-Za-z0-9+/]{86}==)$/.exec(
+    user?.password || '',
+  );
+  if (
+    !user ||
+    !parts ||
+    !timingSafeEqual(
+      await derive(password, parts[1]),
+      Buffer.from(parts[2], 'base64'),
+    )
+  )
+    throw new HttpError(403, 'Confira a senha atual.');
+  // As duas coleções usam ON DELETE CASCADE. Não excluir uma conta cuja senha mudou.
+  const deleted = await prisma.user.deleteMany({
+    where: { id, password: user.password },
+  });
+  if (!deleted.count)
+    throw new HttpError(409, 'Conta alterada. Entre novamente.');
+}
+export const authenticate: RequestHandler = async (req, res, next) => {
   try {
     const token = /^Bearer (\S+)$/.exec(req.get('authorization') || '')?.[1];
     const payload = jwt.verify(token || '', secret, {
@@ -77,5 +98,10 @@ export const authenticate: RequestHandler = (req, res, next) => {
   } catch {
     throw new HttpError(401, 'Sessão inválida ou expirada.');
   }
+  const user = await prisma.user.findUnique({
+    where: { id: res.locals.userId },
+    select: { id: true },
+  });
+  if (!user) throw new HttpError(401, 'Sessão inválida ou expirada.');
   next();
 };

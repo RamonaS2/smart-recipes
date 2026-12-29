@@ -8,6 +8,8 @@ import {
   fetchByCategory,
 } from '../services/mealsService';
 import Pagination from '../components/Pagination';
+import { Link } from 'react-router-dom';
+import { currentUser } from '../services/api';
 import Footer from '../components/Footer';
 
 /**
@@ -233,7 +235,26 @@ function Meals() {
           </>
         )}
       </main>
-      <Footer />
+      {currentUser() ? (
+        <Footer />
+      ) : (
+        <footer className="bottom-nav fixed bottom-0 inset-x-0 bg-white border-t border-sand z-50">
+          <nav
+            aria-label="Visitante"
+            className="flex items-center justify-center gap-4 py-2 text-sm font-bold"
+          >
+            <Link to="/privacy" className="p-3 underline">
+              Privacidade
+            </Link>
+            <Link
+              to="/"
+              className="bg-green-800 text-white rounded-xl px-6 py-3"
+            >
+              Entrar
+            </Link>
+          </nav>
+        </footer>
+      )}
     </div>
   );
 }

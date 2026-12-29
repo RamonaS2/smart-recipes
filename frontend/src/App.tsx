@@ -3,6 +3,7 @@ import { currentUser, watchSession } from './services/api';
 import { Navigate, useLocation, Routes, Route } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
+import Privacy from './pages/Privacy';
 import Meals from './pages/Meals';
 import RecipeDetails from './pages/RecipeDetails';
 import InProgress from './pages/InProgress';
@@ -13,14 +14,17 @@ import FavoriteRecipes from './pages/FavoriteRecipes';
 function App() {
   const { pathname } = useLocation();
   useEffect(watchSession, [pathname]);
-  if (!currentUser() && !['/', '/register'].includes(pathname))
-    return <Navigate to="/" replace />;
+  const publicPage =
+    ['/', '/register', '/privacy', '/meals'].includes(pathname) ||
+    /^\/meals\/\d{1,12}$/.test(pathname);
+  if (!currentUser() && !publicPage) return <Navigate to="/" replace />;
   if (currentUser() && ['/', '/register'].includes(pathname))
     return <Navigate to="/meals" replace />;
 
   return (
     <Routes key={pathname}>
       <Route path="/" element={<Login />} />
+      <Route path="/privacy" element={<Privacy />} />
       <Route path="/register" element={<Register />} />
       <Route path="/meals" element={<Meals />} />
 
