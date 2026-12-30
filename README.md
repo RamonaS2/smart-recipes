@@ -4,6 +4,8 @@
 
 **[Explorar sem conta](https://smartcook-ramonas2.vercel.app/meals)** · Busque receitas, filtre categorias e veja ingredientes e instruções. Favoritos, checklist e histórico exigem login. O cadastro público permanece fechado.
 
+[Homologação de 30/12/2026](docs/homologacao.md): 24 receitas, quatro categorias e navegação visitante verificada em Chromium de 320 a 1440 px. Para começar pela página inicial, escolha **Explorar sem conta**.
+
 Escolha uma receita, salve nos favoritos e marque as porções durante o preparo. Ao concluir, a aplicação grava o evento no histórico da conta antes de limpar o checklist da aba.
 
 ![Catálogo do SmartCook com ilustrações próprias](docs/imagens/catalogo1440.png)

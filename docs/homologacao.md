@@ -1,5 +1,18 @@
 # SmartCook | Homologação remota
 
+## 30 de dezembro de 2026 (UTC) — catálogo aberto
+
+[Explorar sem conta](https://smartcook-ramonas2.vercel.app/meals) · [PR #5](https://github.com/RamonaS2/smart-recipes/pull/5) · [CI da main](https://github.com/RamonaS2/smart-recipes/actions/runs/52673629131)
+
+O merge `aa54dbd1fedaa5fb2fc0c808cc2bc4ebdddd7b75` preservou a árvore revisada de `fef915f`. Vercel concluiu a publicação e o Render Free indicou a revisão como Live. `/ready` respondeu 200 com aplicação e banco disponíveis.
+
+- **Visitante:** em Chromium, nas larguras 320, 390, 768 e 1440 px, o botão Explorar sem conta abriu o catálogo. Duas páginas de 12 receitas, busca por abóbora, detalhe, privacidade e redirecionamento do perfil passaram sem transbordamento horizontal nas telas medidas. A API retornou 24 IDs distintos e quatro categorias. O filtro Sopas retornou seis cartões por toque em 390 px. São simulações de viewport, não testes em aparelhos físicos.
+- **Proteção:** sem sessão, favoritos, histórico e preparo redirecionaram ao login; as APIs de favoritos e histórico retornaram 401. O cadastro retornou 403 com corpo vazio (`{}`). `/registration-status` informou cadastro e exclusão desligados.
+- **Conta sintética existente:** login 200, checklist mantido após recarga, leitura de favorito e histórico existentes (200) e saída com a sessão da aba limpa. O teste impediu gravações remotas além da requisição de login. Não foram repetidas gravações de favoritos, conclusões ou exclusões em produção.
+- **Limites:** a abertura de contas não está aprovada. Consulte os [critérios de abertura e reversão](acesso.md). Sem migração, seed, ampliação de privilégios de produção ou custo adicional.
+
+## Histórico — versão anterior
+
 **29 de dezembro de 2026 (UTC) · versão funcional `6f7b792` · acesso restrito.**
 
 [Aplicação](https://smartcook-ramonas2.vercel.app) · [Disponibilidade da API e do banco](https://smartcook-api-ramonas2.onrender.com/ready) · [Catálogo JSON](https://smartcook-api-ramonas2.onrender.com/meals)
