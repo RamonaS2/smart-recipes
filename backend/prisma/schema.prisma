@@ -11,6 +11,7 @@ datasource db {
 
 // Tabela de Usuários
 model User {
+  progress        Progress[]
   id              String           @id @default(uuid())
   email           String           @unique
   password        String
@@ -70,6 +71,7 @@ model Category {
 }
 
 model Recipe {
+  progress     Progress[]
   id           String           @id
   name         String           @unique
   categoryName String
@@ -80,6 +82,18 @@ model Recipe {
   ingredients  Ingredient[]
   favorites    FavoriteRecipe[]
   history      DoneRecipe[]
+}
+
+model Progress {
+  userId   String
+  recipeId String
+  checked  String @db.VarChar(64)
+  revision String @db.Char(36)
+  user     User   @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Restrict)
+  recipe   Recipe @relation(fields: [recipeId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@id([userId, recipeId])
+  @@index([recipeId])
 }
 
 model Ingredient {

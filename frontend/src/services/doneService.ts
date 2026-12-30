@@ -4,5 +4,7 @@ export const getDoneRecipes = (page: number) =>
     items: (Recipe & { tags: string | null; doneDate: string })[];
     hasMore: boolean;
   }>(`/done-recipes?page=${page}`);
-export const addDoneRecipe = (recipeData: Entry & { tags: string[] }) =>
-  request('/done-recipes', 'POST', { recipeData });
+export const addDoneRecipe = (
+  recipeData: Entry & { tags: string[] },
+  revision: string,
+) => request('/done-recipes', 'POST', { recipeData, revision });

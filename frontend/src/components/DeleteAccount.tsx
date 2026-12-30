@@ -42,8 +42,8 @@ export default function DeleteAccount() {
           className="bg-white rounded-xl border p-4 space-y-4"
         >
           <p>
-            Esta ação apaga sua conta, favoritos e histórico. Não há como
-            desfazer.
+            Esta ação apaga sua conta, favoritos, progresso e histórico. Não há
+            como desfazer.
           </p>
           <label className="block">
             Senha atual

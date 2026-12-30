@@ -39,16 +39,15 @@ export async function registerUser(email: string, password: string) {
   const salt = randomBytes(16).toString('hex');
   const key = await derive(password, salt);
   try {
-    const user = await prisma.user.create({
+    await prisma.user.create({
       data: { email, password: `scrypt1$${salt}$${key.toString('base64')}` },
     });
-    return issue(user.id);
   } catch (err) {
     if (
       err instanceof Prisma.PrismaClientKnownRequestError &&
       err.code === 'P2002'
     )
-      throw new HttpError(409, 'Não foi possível cadastrar este e-mail.');
+      return;
     throw err;
   }
 }
@@ -76,7 +75,7 @@ export async function eraseAccount(id: string, password: string) {
     )
   )
     throw new HttpError(403, 'Confira a senha atual.');
-  // As duas coleções usam ON DELETE CASCADE. Não excluir uma conta cuja senha mudou.
+  // As coleções e o progresso usam ON DELETE CASCADE. Não excluir uma conta cuja senha mudou.
   const deleted = await prisma.user.deleteMany({
     where: { id, password: user.password },
   });

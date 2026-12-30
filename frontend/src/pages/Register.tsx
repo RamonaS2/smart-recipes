@@ -4,11 +4,15 @@ import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { cancelLogin, registerRequest } from '../services/authService';
+import {
+  validEmail,
+  cancelLogin,
+  registerRequest,
+} from '../services/authService';
 
 /**
  * Componente da tela de Cadastro.
- * Permite que novos usuários criem uma conta e sejam autenticados automaticamente.
+ * Permite que novos usuários criem uma conta e depois entrem com a senha.
  * @returns {JSX.Element} Página de Registro.
  */
 function Register() {
@@ -35,14 +39,15 @@ function RegistrationForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
   useEffect(() => cancelLogin, []);
 
-  const isEmailValid = /\S+@\S+\.\S+/.test(email);
-  const isPasswordValid = password.length >= 12;
+  const isEmailValid = validEmail(email, true);
+  const isPasswordValid = password.length >= 12 && password.length <= 128;
   const doPasswordsMatch = password === confirmPassword && password !== '';
   const isButtonDisabled =
     !(isEmailValid && isPasswordValid && doPasswordsMatch) || isLoading;
@@ -59,7 +64,9 @@ function RegistrationForm() {
 
     try {
       await registerRequest(email, password);
-      navigate('/meals');
+      setPassword('');
+      setConfirmPassword('');
+      setSent(true);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : 'Erro ao conectar com o servidor.',
@@ -69,6 +76,25 @@ function RegistrationForm() {
     }
   };
 
+  if (sent)
+    return (
+      <main className="mx-auto max-w-lg space-y-5 p-6 text-charcoal">
+        <h1 className="text-2xl font-bold">Entre no SmartCook</h1>
+        <p role="status">
+          Se o endereço estiver disponível, sua conta foi criada. Se já era
+          cadastrado, use a senha anterior.
+        </p>
+        <Link
+          className="block rounded-xl bg-green-800 p-4 text-center font-bold text-white"
+          to="/"
+        >
+          Entrar
+        </Link>
+        <Link className="underline" to="/meals">
+          Explorar sem conta
+        </Link>
+      </main>
+    );
   return (
     <div
       role="main"
@@ -84,13 +110,22 @@ function RegistrationForm() {
           <h1 className="text-3xl font-extrabold text-charcoal tracking-tight text-center">
             Criar <span className="text-primary">Conta</span>
           </h1>
-          <p className="text-gray-400 text-sm mt-2 font-medium text-center">
-            Junte-se à nossa cozinha inteligente.
+          <p className="text-gray-700 text-sm mt-2 font-medium text-center">
+            Guarde sua senha em local seguro. Não há recuperação por e-mail.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           {isLoading && <WaitNotice />}
+          <div aria-live="polite" className="text-sm text-red-800 empty:hidden">
+            {email && !isEmailValid && <p>Informe um e-mail válido.</p>}
+            {password && !isPasswordValid && (
+              <p>Use de 12 a 128 caracteres na senha.</p>
+            )}
+            {confirmPassword && !doPasswordsMatch && (
+              <p>As senhas não coincidem.</p>
+            )}
+          </div>
           {error && (
             <div
               role="alert"

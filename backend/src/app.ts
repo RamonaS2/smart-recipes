@@ -1,4 +1,5 @@
 import express from 'express';
+import { registrationEnabled, privacyContact } from './opening';
 import { checkDatabase } from './database/prismaClient';
 import cors from 'cors';
 import loginRouter from './routes/loginRouter';
@@ -7,7 +8,8 @@ import favoriteRouter from './routes/favoriteRouter';
 import doneRouter from './routes/doneRouter';
 
 import { authenticate, eraseAccount } from './services/authService';
-import { HttpError, limit, trustedProxy } from './http';
+import { HttpError, limit, trustedProxy, recipeId, valid } from './http';
+import * as progress from './services/progressService';
 const origin = process.env.FRONTEND_ORIGIN;
 if (
   !origin ||
@@ -35,13 +37,16 @@ app.use(
 );
 app.use(express.json({ limit: '12kb' }));
 
+app.get('/privacy-contact', (_req, res) =>
+  res.json({ contact: privacyContact() }),
+);
 app.get('/registration-status', (_req, res) => {
   res.json({
-    enabled: process.env.REGISTRATION_ENABLED === 'true',
+    enabled: registrationEnabled(),
     deletion: process.env.ACCOUNT_DELETION_ENABLED === 'true',
   });
 });
-app.use('/login', limit(25), loginRouter);
+app.use('/login', limit(25, 40), loginRouter);
 app.delete('/account', limit(5), authenticate, async (req, res) => {
   if (process.env.ACCOUNT_DELETION_ENABLED !== 'true')
     throw new HttpError(403, 'Exclusão indisponível.');
@@ -57,8 +62,19 @@ app.delete('/account', limit(5), authenticate, async (req, res) => {
   res.sendStatus(204);
 });
 app.use('/meals', limit(100), mealsRouter);
-app.use('/favorites', authenticate, favoriteRouter);
-app.use('/done-recipes', authenticate, doneRouter);
+app.use('/progress', limit(100), authenticate);
+app.get('/progress/:id', async (req, res) => {
+  valid(!Object.keys(req.query).length);
+  res.json(await progress.load(res.locals.userId, recipeId(req.params.id)));
+});
+app.post('/progress/:id', async (req, res) => {
+  valid(!Object.keys(req.query).length);
+  res.json(
+    await progress.save(res.locals.userId, recipeId(req.params.id), req.body),
+  );
+});
+app.use('/favorites', limit(80), authenticate, favoriteRouter);
+app.use('/done-recipes', limit(60), authenticate, doneRouter);
 
 app.get('/ready', async (_req, res) => {
   try {

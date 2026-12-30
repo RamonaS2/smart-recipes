@@ -6,13 +6,13 @@
 
 [Homologação de 30/12/2026](docs/homologacao.md): 24 receitas, quatro categorias e navegação visitante verificada em Chromium de 320 a 1440 px. Para começar pela página inicial, escolha **Explorar sem conta**.
 
-Escolha uma receita, salve nos favoritos e marque as porções durante o preparo. Ao concluir, a aplicação grava o evento no histórico da conta antes de limpar o checklist da aba.
+Escolha uma receita, salve nos favoritos e marque as porções durante o preparo. Na versão 006-M em validação, aguarde **Salvo na conta**. Ao entrar em outro navegador, abra o preparo da mesma receita. A conclusão grava o histórico e remove o progresso na mesma transação. Veja os [critérios de abertura e reversão](docs/acesso.md).
 
 ![Catálogo do SmartCook com ilustrações próprias](docs/imagens/catalogo1440.png)
 
 ## Como os dados circulam
 
-- **Navegador:** React 19.3.1, React Router DOM 7.18.8, Tailwind CSS 3.4.19 e Vite 7.3.8. O progresso por receita fica em `sessionStorage`, sem sincronização entre dispositivos.
+- **Navegador:** React 19.3.1, React Router DOM 7.18.8, Tailwind CSS 3.4.19 e Vite 7.3.8. Na 006-L publicada, o progresso fica na aba. Nesta branch, o preparo usa a API autenticada; apenas a sessão permanece na aba.
 - **API:** Node.js 24.24.0, Express 5.3.0 e TypeScript 5.9.3. A API consulta o catálogo próprio no MySQL, autentica a conta e limita as coleções ao titular. A sessão assinada dura 30 minutos.
 - **Persistência:** Prisma Client e CLI 7.10.1 com adaptador MariaDB 7.10.1, driver 3.5.4 e MySQL 8.4.13. Um favorito por conta e receita; o histórico permite repetir a receita. Cada página traz até 12 itens.
 
