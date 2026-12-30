@@ -1,3 +1,4 @@
+import DeleteAccount from '../components/DeleteAccount';
 import Icon from '../components/Icon';
 import { currentUser, logout } from '../services/api';
 import { useNavigate } from 'react-router-dom';
@@ -95,6 +96,7 @@ function Profile() {
             </span>
           </button>
         </div>
+        <DeleteAccount />
       </main>
 
       {/* Inserção do Footer */}

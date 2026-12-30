@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { useRegistration } from '../services/useRegistration';
 import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
 import { useEffect, useState } from 'react';
@@ -10,6 +12,26 @@ import { cancelLogin, registerRequest } from '../services/authService';
  * @returns {JSX.Element} Página de Registro.
  */
 function Register() {
+  const enabled = useRegistration();
+  if (!enabled)
+    return (
+      <main className="mx-auto max-w-lg p-6 space-y-5">
+        <h1 className="font-bold text-2xl">Visite o SmartCook</h1>
+        <p>
+          O cadastro não está disponível. Explore as receitas sem informar seus
+          dados.
+        </p>
+        <Link to="/meals" className="block underline font-bold">
+          Explorar sem conta
+        </Link>
+        <Link to="/" className="underline">
+          Fazer Login
+        </Link>
+      </main>
+    );
+  return <RegistrationForm />;
+}
+function RegistrationForm() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -149,6 +171,13 @@ function Register() {
           >
             {isLoading ? 'Criando conta...' : 'Cadastrar'}
           </button>
+          <p className="text-sm">
+            Consulte o{' '}
+            <Link className="underline" to="/privacy">
+              aviso de privacidade
+            </Link>{' '}
+            antes de criar sua conta.
+          </p>
         </form>
 
         <div className="mt-6 text-center">

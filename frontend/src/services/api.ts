@@ -66,7 +66,9 @@ export async function request<T>(
   method = 'GET',
   data?: unknown,
 ): Promise<T> {
-  const privateRoute = /^\/(favorites|done-recipes)(?:[/?]|$)/.test(path);
+  const privateRoute = /^\/(favorites|done-recipes|account)(?:[/?]|$)/.test(
+    path,
+  );
   const token =
     privateRoute && currentUser() ? sessionStorage.getItem('access') : null;
   if (privateRoute && !token) throw Error('Sessão expirada.');

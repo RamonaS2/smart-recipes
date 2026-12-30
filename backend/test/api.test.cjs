@@ -347,6 +347,39 @@ test('integridade: referências, restrição de remoção, legado e cascatas', a
     assert.equal(await table.count({ where: { userId } }), 0);
 });
 
+test('exclusão autenticada exige senha e invalida todas as sessões e coleções', async () => {
+  const u = credentials(),
+    { token } = await signup(u);
+  const { token: second } = await call('/login', 200, null, u);
+  const userId = (
+    await db.user.findUniqueOrThrow({ where: { email: u.email } })
+  ).id;
+  const recipeData = {
+    type: 'meal',
+    recipeId: '900001',
+    name: 'Sopa',
+    image: '/receitas/900001.svg',
+    category: 'Sopas',
+    nationality: 'Brasil',
+  };
+  for (const path of ['/favorites', '/done-recipes'])
+    await call(path, 201, token, { recipeData });
+  const remove = (status, t, body) =>
+    call('/account', status, t, body, 'DELETE');
+  delete process.env.ACCOUNT_DELETION_ENABLED;
+  await remove(403, token, { password: u.password });
+  process.env.ACCOUNT_DELETION_ENABLED = 'true';
+  await remove(401, null, { password: u.password });
+  await remove(400, token, { password: u.password, userId: randomUUID() });
+  await remove(403, token, { password: randomUUID() });
+  await call('/favorites', 200, second);
+  await remove(204, token, { password: u.password });
+  await call('/favorites', 401, second);
+  await call('/done-recipes', 401, token);
+  for (const t of [db.favoriteRecipe, db.doneRecipe])
+    assert.equal(await t.count({ where: { userId } }), 0);
+  assert.equal(await db.user.count({ where: { id: userId } }), 0);
+});
 test('limite real de catálogo responde 429 sem expor detalhes', async () => {
   for (let n = 0; n <= 100; n++) {
     const response = await fetch(

@@ -1,3 +1,4 @@
+import { currentUser } from '../services/api';
 import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
 import { useEffect, useState } from 'react';
@@ -10,6 +11,7 @@ import { getIngredients, type MealDetail } from '../utils/recipeUtils';
 function RecipeDetails() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const guest = !currentUser();
 
   const [meal, setMeal] = useState<MealDetail | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,7 +26,7 @@ function RecipeDetails() {
       try {
         const [data, favorite] = await Promise.all([
           fetchMealById(id),
-          favoriteService.isFavorite(id),
+          guest ? false : favoriteService.isFavorite(id),
         ]);
         setMeal(data);
         setIsFavorite(favorite);
@@ -35,7 +37,7 @@ function RecipeDetails() {
       }
     };
     loadMealAndFavorites();
-  }, [id]);
+  }, [id, guest]);
 
   /**
    * Alterna o estado de favorito chamando o Backend.
@@ -127,16 +129,18 @@ function RecipeDetails() {
           <Icon name="back" /> Voltar
         </button>
 
-        <button
-          disabled={saving}
-          aria-label="Favoritar receita"
-          aria-pressed={isFavorite}
-          onClick={toggleFavorite}
-          className="absolute top-4 right-4 bg-white text-primary p-3 rounded-full shadow-lg hover:scale-110 transition-transform text-2xl"
-          title="Favoritar receita"
-        >
-          <Icon name="heart" filled={isFavorite} />
-        </button>
+        {!guest && (
+          <button
+            disabled={saving}
+            aria-label="Favoritar receita"
+            aria-pressed={isFavorite}
+            onClick={toggleFavorite}
+            className="absolute top-4 right-4 bg-white text-primary p-3 rounded-full shadow-lg hover:scale-110 transition-transform text-2xl"
+            title="Favoritar receita"
+          >
+            <Icon name="heart" filled={isFavorite} />
+          </button>
+        )}
       </div>
       {saving && <WaitNotice />}
       <main className="max-w-4xl mx-auto p-6 grid md:grid-cols-3 gap-8 -mt-8 relative z-10">
@@ -194,10 +198,10 @@ function RecipeDetails() {
           )}
 
           <button
-            onClick={() => navigate(`/meals/${id}/in-progress`)}
+            onClick={() => navigate(guest ? '/' : `/meals/${id}/in-progress`)}
             className="w-full bg-green-800 text-white font-bold py-4 rounded-xl shadow-md hover:bg-green-900 transition-all transform hover:-translate-y-1"
           >
-            Iniciar Receita
+            {guest ? 'Entrar para acompanhar o preparo' : 'Iniciar Receita'}
           </button>
         </div>
       </main>
