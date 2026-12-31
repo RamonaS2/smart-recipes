@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useRegistration } from '../services/useRegistration';
 import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   validEmail,
@@ -44,6 +44,10 @@ function RegistrationForm() {
   const [isLoading, setIsLoading] = useState(false);
 
   const navigate = useNavigate();
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  useLayoutEffect(() => {
+    titleRef.current?.focus();
+  }, []);
   useEffect(() => cancelLogin, []);
 
   const isEmailValid = validEmail(email, true);
@@ -107,7 +111,11 @@ function RegistrationForm() {
               <Icon name="user" />
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold text-charcoal tracking-tight text-center">
+          <h1
+            ref={titleRef}
+            tabIndex={-1}
+            className="text-3xl font-extrabold text-charcoal tracking-tight text-center"
+          >
             Criar <span className="text-primary">Conta</span>
           </h1>
           <p className="text-gray-700 text-sm mt-2 font-medium text-center">

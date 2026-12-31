@@ -179,11 +179,19 @@ try {
     .getByRole('heading', { name: 'Privacidade no SmartCook' })
     .waitFor();
   await page.getByText('Canal privado ainda não disponível.').waitFor();
+  await page
+    .getByText(
+      'Ramona Bandeira — desenvolvedora e responsável pelo tratamento de dados do SmartCook, projeto pessoal e não comercial.',
+      { exact: true },
+    )
+    .waitFor();
+  assert.equal(await page.getByText(/até 30 dias após a resolução/).count(), 0);
   assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
   process.env.PRIVACY_CONTACT = 'atendimento@example.test';
   process.env.PUBLIC_SIGNUP_APPROVED = 'true';
   await page.reload();
   await page.locator('a[href="mailto:atendimento@example.test"]').waitFor();
+  await page.getByText(/até 30 dias após a resolução/).waitFor();
   await audit('privacidade');
   await page.goto(root + '/profile');
   await page.waitForURL(root + '/');
@@ -194,6 +202,12 @@ try {
   await page.getByRole('link', { name: 'Criar conta' }).click();
   await page.waitForURL('**/register');
   await page.locator('form').waitFor();
+  assert.ok(
+    await page
+      .getByRole('heading', { name: 'Criar Conta' })
+      .evaluate((title) => title === document.activeElement),
+    'O título deve receber o foco antes do primeiro Tab no cadastro',
+  );
   await formCheck();
   await audit('cadastro');
   const fields = page.locator('input');

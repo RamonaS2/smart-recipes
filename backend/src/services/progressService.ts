@@ -58,11 +58,13 @@ export async function save(userId: string, recipeId: string, body: unknown) {
       throw err;
     }
   } else {
-    const updated = await db.progress.updateMany({
-      where: { userId, recipeId, revision: revisionOf(revision) },
-      data,
+    const where = { userId, recipeId, revision: revisionOf(revision) };
+    // Substituição atômica sem conceder UPDATE às chaves da tabela.
+    await db.$transaction(async (tx) => {
+      const { count } = await tx.progress.deleteMany({ where });
+      if (count !== 1) conflict();
+      await tx.progress.create({ data: { userId, recipeId, ...data } });
     });
-    if (!updated.count) conflict();
   }
   return { checked, revision: data.revision };
 }

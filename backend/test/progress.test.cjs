@@ -107,6 +107,70 @@ test('conclusão preserva progresso incompleto e só registra uma vez a mesma re
   assert.equal(history[0].recipeId, recipeData.recipeId);
 });
 
+// Não consumir a cota de exclusões dos testes de /account. Remover apenas
+// a fixture gerada neste processo, no banco de testes validado acima.
+async function transactionFixture(t) {
+  const account = user();
+  await call('/login/register', 202, null, account);
+  const { id: userId } = await db.user.findUniqueOrThrow({
+    where: { email: account.email },
+    select: { id: true },
+  });
+  t.after(() =>
+    db.user.delete({ where: { id: userId, email: account.email } }),
+  );
+  const { token } = await call('/login', 200, null, account);
+  return { userId, token };
+}
+
+test('atualização e conclusão da mesma revisão têm um único vencedor', async (t) => {
+  const { token } = await transactionFixture(t);
+  const { revision } = await call(path, 200, token, {
+    checked: [0, 1, 2, 3, 4],
+    revision: null,
+  });
+  const checked = [0, 1];
+  const [edit, finish] = await Promise.all([
+    request(path, token, { checked, revision }),
+    request('/done-recipes', token, { recipeData, revision }),
+  ]);
+  const saved = await call(path, 200, token);
+  const history = await call('/done-recipes', 200, token);
+  if (edit.status === 200) {
+    assert.equal(finish.status, 409);
+    assert.deepEqual(saved, await edit.json());
+    assert.deepEqual(saved.checked, checked);
+    assert.ok(saved.revision && saved.revision !== revision);
+    assert.deepEqual(history, []);
+  } else {
+    assert.equal(edit.status, 409);
+    assert.equal(finish.status, 201);
+    assert.deepEqual(saved, { checked: [], revision: null });
+    assert.equal(history.length, 1);
+    assert.equal(history[0].recipeId, recipeData.recipeId);
+  }
+});
+
+test('erro ao inserir histórico reverte a remoção do preparo', async (t) => {
+  const { userId, token } = await transactionFixture(t);
+  const saved = await call(path, 200, token, {
+    checked: [0, 1, 2, 3, 4],
+    revision: null,
+  });
+  // Só no laboratório: provocar uma colisão real de chave na escrita do
+  // histórico, sem alterar o schema nem expor um parâmetro extra na API.
+  const { id } = await db.doneRecipe.create({
+    data: { ...recipeData, userId },
+  });
+  const before = await call('/done-recipes', 200, token);
+  const { add } = require('../dist/services/doneService');
+  await assert.rejects(add(userId, { ...recipeData, id }, saved.revision), {
+    code: 'P2002',
+  });
+  assert.deepEqual(await call(path, 200, token), saved);
+  assert.deepEqual(await call('/done-recipes', 200, token), before);
+});
+
 test('progresso: duas sessões, isolamento, conflito, conclusão e exclusão', async () => {
   const a = user(),
     b = user();

@@ -15,12 +15,12 @@ Candidata em validação; não confundir com [homologação da 006-L](homologaca
 |Tabela|Permissões do processo da API|
 |---|---|
 |Category, Recipe, Ingredient|SELECT|
-|User|SELECT, INSERT(id,email,password,createdAt), DELETE|
+|User|SELECT, INSERT, DELETE (apenas as quatro colunas homologadas)|
 |FavoriteRecipe|SELECT, INSERT, DELETE|
 |DoneRecipe|SELECT, INSERT|
-|Progress|SELECT, INSERT, UPDATE(checked,revision), DELETE|
+|Progress|SELECT, INSERT, DELETE|
 
-O Prisma envia `createdAt`. Não conceder DDL, GRANT OPTION, permissões globais ou UPDATE de identidade. Conferir a versão do destino: [permissões por coluna no TiDB](https://docs.pingcap.com/tidbcloud/privilege-management/) a partir de 8.5.6. Se o destino não oferecer restrição equivalente, parar e revisar. Não substituir por privilégios amplos. Nunca usar o administrador no runtime.
+O Prisma insere `id`, `email`, `password` e `createdAt` em `User`. São todas as colunas físicas necessárias. Antes de qualquer concessão, **parar** se a tabela não tiver exatamente essas quatro colunas ou se `Progress` tiver colunas além de `userId`, `recipeId`, `checked` e `revision`. Reavaliar os privilégios antes de qualquer alteração futura. Não conceder DDL, GRANT OPTION, permissões globais nem UPDATE. A versão consultada não oferece [permissões por coluna no TiDB](https://docs.pingcap.com/tidbcloud/privilege-management/) (a partir de 8.5.6). A aplicação substitui o progresso dentro de uma transação, sem precisar de UPDATE. No laboratório a conta não pôde atualizar e-mail, titular ou marcações, nem apagar receita ou histórico diretamente. A matriz não é comprovação de concessões em produção. Nunca usar o administrador no runtime.
 
 ## Publicação e reversão
 

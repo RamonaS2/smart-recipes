@@ -29,11 +29,18 @@ export default function Privacy() {
         Ver receitas
       </Link>
       <h1 className="text-3xl font-bold">Privacidade no SmartCook</h1>
+      <h2 className="font-bold text-xl">
+        Quem decide como os dados são usados
+      </h2>
+      <p>
+        Ramona Bandeira — desenvolvedora e responsável pelo tratamento de dados
+        do SmartCook, projeto pessoal e não comercial.
+      </p>
       <h2 className="font-bold text-xl">Visita sem conta</h2>
       <p>
-        Este projeto pessoal e não comercial permite consultar o catálogo sem
-        conta. O texto da busca vai no endereço da requisição. Não inclua
-        informações pessoais. Visitantes não têm coleções salvas.
+        Você pode consultar o catálogo sem conta. O texto da busca vai no
+        endereço da requisição. Não inclua informações pessoais. Visitantes não
+        têm coleções salvas.
       </p>
       <h2 className="font-bold text-xl">O que fica na conta</h2>
       <p>
@@ -47,7 +54,8 @@ export default function Privacy() {
         Para retomar em outro navegador, entre com a mesma conta e abra a
         receita. As marcações confirmadas ficam no servidor até a conclusão ou a
         exclusão da conta. Favoritos ficam até você removê-los ou excluir a
-        conta. Conta e histórico de conclusões não expiram por inatividade.
+        conta. A conta e o histórico ficam no banco ativo até a exclusão da
+        conta.
       </p>
       <h2 className="font-bold text-xl">Neste dispositivo</h2>
       <p>
@@ -73,9 +81,11 @@ export default function Privacy() {
       </p>
       <p>
         Você pode solicitar confirmação de tratamento, acesso, correção,
-        informações sobre compartilhamento, portabilidade, bloqueio ou exclusão,
-        conforme aplicável. Não envie senhas, códigos ou documentos nem publique
-        seus dados em discussões públicas.
+        informações sobre compartilhamento, portabilidade, anonimização,
+        bloqueio ou exclusão. Também pode se opor ao tratamento, pedir
+        informações sobre a recusa do consentimento ou revogá-lo, quando
+        aplicável, e apresentar petição à ANPD. Não envie senhas, códigos ou
+        documentos nem publique seus dados em discussões públicas.
       </p>
       <p role="status">
         {contact === undefined ? (
@@ -91,6 +101,14 @@ export default function Privacy() {
           'Canal privado ainda não disponível.'
         )}
       </p>
+      {contact && (
+        <p>
+          Usamos seu endereço e a mensagem para responder ao pedido. A
+          responsável apaga a correspondência da caixa de atendimento em até 30
+          dias após a resolução, salvo obrigação de conservação. Esse prazo não
+          abrange as cópias do provedor.
+        </p>
+      )}
       <Link className="inline-block underline" to="/">
         Voltar ao SmartCook
       </Link>
