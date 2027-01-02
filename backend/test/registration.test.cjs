@@ -41,11 +41,15 @@ test('cadastro exige opt-in explícito, com ou sem Origin', async (t) => {
   }
   assert.equal(register.mock.callCount(), 0);
   process.env.REGISTRATION_ENABLED = 'true';
-  assert.equal((await post('/register')).status, 201);
+  process.env.PUBLIC_SIGNUP_APPROVED = 'true';
+  process.env.PRIVACY_CONTACT = 'suporte@example.test';
+  assert.deepEqual(await status(), { enabled: false, deletion: false });
+  process.env.ACCOUNT_DELETION_ENABLED = 'true';
+  assert.equal((await post('/register')).status, 202);
   assert.equal(register.mock.callCount(), 1);
-  assert.deepEqual(await status(), { enabled: true, deletion: false });
+  assert.deepEqual(await status(), { enabled: true, deletion: true });
   for (let i = 7; i < 12; i++)
-    assert.equal((await post('/register')).status, 201);
+    assert.equal((await post('/register')).status, 202);
   const limited = await post('/register');
   assert.equal(limited.status, 429);
   assert.ok(limited.headers.has('Retry-After'));

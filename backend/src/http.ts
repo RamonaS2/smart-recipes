@@ -22,20 +22,23 @@ export function trustedProxy(address?: string) {
   return (ip: string, hop: number) => hop === 0 && ip === address;
 }
 // Janela fixa por processo.
-export function limit(max: number): RequestHandler {
+export function limit(max: number, total = max * 5): RequestHandler {
   const hits = new Map<string, number>();
   let end = 0;
+  let accepted = 0;
   return (req, res, next) => {
     if (Date.now() >= end) {
       hits.clear();
+      accepted = 0;
       end = Date.now() + 60000;
     }
     const ip = req.ip || 'unknown';
     const n = hits.get(ip) || 0;
-    if (n >= max || (!n && hits.size >= 10000)) {
+    if (n >= max || accepted >= total || (!n && hits.size >= 10000)) {
       res.set('Retry-After', String(Math.ceil((end - Date.now()) / 1000)));
       throw new HttpError(429, 'Aguarde antes de tentar novamente.');
     }
+    accepted++;
     hits.set(ip, n + 1);
     next();
   };

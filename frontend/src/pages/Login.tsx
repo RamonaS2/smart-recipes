@@ -3,7 +3,7 @@ import Icon from '../components/Icon';
 import WaitNotice from '../components/WaitNotice';
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { cancelLogin, loginRequest } from '../services/authService';
+import { validEmail, cancelLogin, loginRequest } from '../services/authService';
 
 function Login() {
   const enabled = useRegistration();
@@ -15,8 +15,8 @@ function Login() {
   const navigate = useNavigate();
   useEffect(() => cancelLogin, []);
 
-  const isEmailValid = /\S+@\S+\.\S+/.test(email);
-  const isPasswordValid = password.length >= 12;
+  const isEmailValid = validEmail(email, false);
+  const isPasswordValid = password.length >= 12 && password.length <= 128;
   const isButtonDisabled = !(isEmailValid && isPasswordValid) || isLoading;
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -74,6 +74,12 @@ function Login() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-5">
           {/* Mensagem de Erro */}
           {isLoading && <WaitNotice />}
+          <div aria-live="polite" className="text-sm text-red-800 empty:hidden">
+            {email && !isEmailValid && <p>Informe um e-mail válido.</p>}
+            {password && !isPasswordValid && (
+              <p>Use de 12 a 128 caracteres na senha.</p>
+            )}
+          </div>
           {error && (
             <div
               role="alert"
@@ -142,7 +148,7 @@ function Login() {
                 Entrando...
               </span>
             ) : (
-              'Acessar Receitas'
+              'Entrar'
             )}
           </button>
         </form>
@@ -150,7 +156,7 @@ function Login() {
         <div className="mt-6 text-center space-y-3 text-sm text-gray-700">
           {enabled && (
             <Link to="/register" className="block font-bold underline">
-              Cadastre-se
+              Criar conta
             </Link>
           )}
           <Link className="underline font-bold" to="/privacy">

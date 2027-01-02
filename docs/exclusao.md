@@ -1,20 +1,9 @@
-# Procedimento manual proposto — não ativado
+# Exclusão e restauração — procedimento 006-M
 
-## Condições de abertura
+**Autoatendimento:** quando habilitado, Perfil → Excluir minha conta. Somente a sessão autenticada e a senha atual são aceitas. O ID vem da sessão; o DELETE é condicionado à credencial ainda vigente. A remoção em cascata abrange FavoriteRecipe, DoneRecipe e Progress. Requisições autenticadas posteriores falham mesmo antes do vencimento do token. Sair e fechar as outras abas para limpar o que já foi exibido. Não há expiração automática da conta por idade.
 
-A responsável deve aprovar o [aviso](privacidade.md), escolher um canal privado monitorado e um substituto para ausências, testar entrega e resposta, definir prazos para e-mails, logs e cópias e publicar os dados confirmados antes do cadastro. Não receber solicitações por issue pública. Ensaiar com duas contas sintéticas em ambiente independente, inclusive após restauração. Não abrir se não for possível manter a escala diária. Não há painel nem tarefa automática.
+**Atendimento privado:** operar apenas com canal monitorado e aprovado. Não revelar existência de uma conta por e-mail. Não confiar apenas no remetente ou no controle da caixa: o cadastro não verifica endereço. Não pedir senha, código, documento ou token. Orientar o autoatendimento e encaminhar exceções à responsável para validação proporcional, sem apagar ou divulgar por suposição. Não confundir conta recriada com a anterior. Observar os prazos legais aplicáveis.
 
-## 1. Identificar o motivo
+**Ensaio:** em ambiente isolado, usar duas contas sintéticas e duas sessões da primeira. Verificar senha incorreta, tentativa sem sessão, dados de controle preservados, retorno 204, zero linhas do ID removido nas quatro tabelas e 401 nas duas sessões. Testes publicados devem tocar apenas IDs sintéticos criados para esse fim. Não conceder leitura administrativa à API para conferir resultados.
 
-- **Por prazo:** todos os dias às 12:00 UTC, em sessão UTC, selecionar apenas ID e data de criação de usuários com `createdAt <= instante_da_revisão − 30 × 24 horas`. Revalidar o corte imediatamente antes da remoção. Não renovar o prazo com login. Se uma revisão falhar, avisar a responsável, suspender novas inscrições se não houver cobertura e regularizar sem aguardar o dia seguinte.
-- **Por pedido:** usar o endereço normalizado somente para localizar a conta. Responder sem revelar se existe cadastro. Não confiar apenas no remetente: pedir confirmação em nova mensagem ao endereço registrado e vincular a resposta ao pedido pendente. Se houver dúvida ou perda de acesso, encaminhar à responsável sem expor dados nem apagar por suposição. Após confirmação, processar na próxima revisão. Não pedir documento, senha ou token. Não apagar uma conta recriada com o mesmo endereço.
-
-## 2. Excluir e conferir
-
-1. Operador autorizado: confirmar o identificador do ambiente e o schema exclusivo do SmartCook. Usar conexão verificada de manutenção; nunca credenciais da aplicação ou de outra base. Não exportar a tabela de usuários.
-2. Em transação, confirmar o ID único e a condição aplicável. Registrar apenas contagens de `FavoriteRecipe` e `DoneRecipe` pelo `userId`. Remover um único `User` pelo ID confirmado. As duas relações usam `onDelete: Cascade`. Conferir uma remoção e zero linhas remanescentes daquele ID nas três tabelas antes de confirmar. Se divergir, desfazer e investigar. Não remover receitas do catálogo.
-3. Conferir de novo após a transação. No ensaio verificar que a conta de controle e suas coleções continuam intactas. Orientar saída em todas as abas; a exclusão não revoga imediatamente um token já assinado. Confirmar ao solicitante a exclusão ativa, distinguindo o prazo das cópias. Eliminar a correspondência conforme prazo aprovado.
-
-## 3. Não reintroduzir dados
-
-Manter registro restrito e separado da base restaurável com ID interno, instante UTC e vencimento da última cópia afetada; sem endereço, senha, token ou histórico. Restringir e eliminar esse registro ao vencer a janela real das cópias. Guardar só totais anônimos de execução depois disso. Restaurar sempre isoladamente, reaplicar as exclusões posteriores à cópia e o corte por idade, conferir contagens e permissões antes de liberar. Se o registro faltar ou a retenção não for conhecida, não reabrir a cópia.
+**Cópias:** não recolocar a base inteira no ar. Recuperar em isolamento. Em caso de incidente, por padrão recuperar apenas o catálogo, sem importar dados pessoais de snapshots. Se a recuperação de contas for indispensável, exigir uma fonte independente e completa das exclusões posteriores, reconciliar por ID e verificar contagens, isolamento e permissões antes de liberar. A versão atual não mantém registro externo de exclusões: na ausência de prova, não restaurar contas. Não substituir o banco ativo nem sobrescrever alterações recentes. Informar explicitamente o risco de perda de dados pessoais em desastre. Ver [acesso e reversão](acesso.md).

@@ -10,6 +10,8 @@ assert.match(
   process.env.DATABASE_URL,
   /^mysql:\/\/[^/]*@127\.0\.0\.1:3306\/recipes_test$/,
 );
+delete process.env.PRIVACY_CONTACT;
+delete process.env.PUBLIC_SIGNUP_APPROVED;
 process.env.REGISTRATION_ENABLED = 'true';
 process.env.ACCOUNT_DELETION_ENABLED = 'true';
 const api = require('../../backend/dist/app').default;
@@ -176,6 +178,20 @@ try {
   await page
     .getByRole('heading', { name: 'Privacidade no SmartCook' })
     .waitFor();
+  await page.getByText('Canal privado ainda não disponível.').waitFor();
+  await page
+    .getByText(
+      'Ramona Bandeira — desenvolvedora e responsável pelo tratamento de dados do SmartCook, projeto pessoal e não comercial.',
+      { exact: true },
+    )
+    .waitFor();
+  assert.equal(await page.getByText(/até 30 dias após a resolução/).count(), 0);
+  assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
+  process.env.PRIVACY_CONTACT = 'atendimento@example.test';
+  process.env.PUBLIC_SIGNUP_APPROVED = 'true';
+  await page.reload();
+  await page.locator('a[href="mailto:atendimento@example.test"]').waitFor();
+  await page.getByText(/até 30 dias após a resolução/).waitFor();
   await audit('privacidade');
   await page.goto(root + '/profile');
   await page.waitForURL(root + '/');
@@ -183,11 +199,28 @@ try {
   assert.match(await page.locator('body').innerText(), /SmartCook/);
   await formCheck();
   await audit('login');
-  await page.goto(root + '/register');
+  await page.getByRole('link', { name: 'Criar conta' }).click();
+  await page.waitForURL('**/register');
   await page.locator('form').waitFor();
+  assert.ok(
+    await page
+      .getByRole('heading', { name: 'Criar Conta' })
+      .evaluate((title) => title === document.activeElement),
+    'O título deve receber o foco antes do primeiro Tab no cadastro',
+  );
   await formCheck();
+  await page.getByText(/não verificamos se o e-mail é seu/i).waitFor();
+  await page
+    .getByText(/perder o acesso e não conseguir excluir a conta/i)
+    .waitFor();
   await audit('cadastro');
   const fields = page.locator('input');
+  await fields.first().fill('abc..def@example.test');
+  await page.getByText('Informe um e-mail válido.').waitFor();
+  await fields.nth(1).fill('curta');
+  await page.getByText(/Use de 12 a 128/).waitFor();
+  await fields.last().fill('outra');
+  await page.getByText('As senhas não coincidem.').waitFor();
   const pass = randomUUID();
   const email = `ana.silva+${randomUUID()}@example.test`;
   for (const [i, x] of [email, pass, pass].entries())
@@ -211,6 +244,23 @@ try {
   await fields.last().press('Enter');
   await page.getByText(/temporariamente/).waitFor();
   await page.unroute(registerURL);
+  await page.route(registerURL, (r) =>
+    r.fulfill({ status: 429, json: { message: 'interno' } }),
+  );
+  await fields.last().press('Enter');
+  await page.getByText(/Limite temporário/).waitFor();
+  await page.unroute(registerURL);
+  const registered = page.waitForResponse(registerURL);
+  await fields.last().press('Enter');
+  assert.equal((await registered).status(), 202);
+  await page.getByText(/Se o endereço estiver disponível/).waitFor();
+  assert.equal(
+    await page.evaluate(() => sessionStorage.getItem('access')),
+    null,
+  );
+  await page.getByRole('link', { name: 'Entrar' }).click();
+  await fields.first().fill(email);
+  await fields.last().fill(pass);
   await fields.last().press('Enter');
   await page.waitForURL('**/meals');
   await page.getByText(firstMeal).waitFor();
@@ -306,15 +356,77 @@ try {
   await page.keyboard.press('Space');
   assert.equal(await items.last().isChecked(), false, 'Porções independentes');
   await progress(20);
+  await page.getByText('Salvo na conta').waitFor();
+  assert.equal(
+    await page.evaluate(() => sessionStorage.getItem('progress')),
+    null,
+  );
+  const fresh = await browser.newPage({
+    viewport: { width: 768, height: 900 },
+  });
+  fresh.setDefaultTimeout(6000);
+  await fresh.route('**/*', (r) =>
+    new URL(r.request().url()).hostname === '127.0.0.1'
+      ? r.continue()
+      : r.abort(),
+  );
+  await fresh.goto(root + '/');
+  await fresh.locator('#email').fill(email);
+  await fresh.locator('#password').fill(pass);
+  await fresh.locator('#password').press('Enter');
+  await fresh.waitForURL('**/meals');
+  await fresh.goto(root + '/favorite-recipes');
+  await fresh.getByText(firstMeal).waitFor();
+  await fresh.goto(page.url());
+  await fresh.getByText('20%', { exact: true }).waitFor();
+  assert.ok(await fresh.getByRole('checkbox').first().isChecked());
+  // Conflito real: outra aba alterou e restaurou o item, mudando a revisão.
+  for (const pct of [40, 20]) {
+    await fresh.getByRole('checkbox').nth(1).click();
+    await fresh.getByText(`${pct}%`, { exact: true }).waitFor();
+  }
+  await items.nth(2).click();
+  await page
+    .getByRole('alert')
+    .filter({ hasText: /outra sessão/ })
+    .waitFor();
+  assert.equal(await page.getByText('Salvo na conta').count(), 0);
+  await fresh.close();
+  await page.reload();
+  await progress(20);
+  const progressUrl = 'http://127.0.0.1:3001/progress/900001';
+  await page.route(progressUrl, (r) => r.abort());
+  await items.nth(2).click();
+  await page
+    .getByRole('alert')
+    .filter({ hasText: /conexão/ })
+    .waitFor();
+  assert.equal(await page.getByText('Salvo na conta').count(), 0);
+  await page.unroute(progressUrl);
   await page.reload();
   await progress(20);
   assert.ok(await items.first().isChecked());
   assert.equal(await items.count(), 5);
-  for (let i = 1; i < 5; i++) await items.nth(i).check();
+  // A interface só confirma a marcação depois da escrita no servidor.
+  async function mark(index, expected) {
+    const box = items.nth(index);
+    assert.equal(await box.isChecked(), !expected);
+    const response = page.waitForResponse(
+      (r) =>
+        r.url().endsWith('/progress/900001') && r.request().method() === 'POST',
+    );
+    await box.click();
+    const saved = await response;
+    assert.equal(saved.status(), 200);
+    assert.equal((await saved.json()).checked.includes(index), expected);
+    await page.getByText('Salvo na conta', { exact: true }).waitFor();
+    assert.equal(await box.isChecked(), expected);
+  }
+  for (let i = 1; i < 5; i++) await mark(i, true);
   await progress(100);
-  await items.first().uncheck();
+  await mark(0, false);
   await progress(80);
-  await items.first().check();
+  await mark(0, true);
   await progress(100);
   await audit('completo');
   const prepareURL = page.url();
@@ -494,7 +606,7 @@ try {
   const sent = page.waitForRequest(loginURL);
   await fields.last().press('Enter');
   await sent;
-  await page.getByText('Cadastre-se').click();
+  await page.getByText('Criar conta').click();
   await page.waitForURL('**/register');
   const returned = page.waitForResponse(loginURL);
   release();
@@ -507,7 +619,7 @@ try {
   await page.unroute(loginURL);
   await page.getByText('Fazer Login').click();
   await page.waitForURL(root + '/');
-  await page.getByText('Acessar Receitas').waitFor();
+  await page.getByRole('button', { name: 'Entrar' }).waitFor();
   await fields.first().fill(email);
   await fields.last().fill(pass);
   await fields.last().press('Enter');

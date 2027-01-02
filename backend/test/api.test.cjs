@@ -6,6 +6,9 @@ assert.match(
   process.env.DATABASE_URL,
   /^mysql:\/\/[^/]*@127\.0\.0\.1:3306\/recipes_test$/,
 );
+process.env.PUBLIC_SIGNUP_APPROVED = 'true';
+process.env.PRIVACY_CONTACT = 'suporte@example.test';
+process.env.ACCOUNT_DELETION_ENABLED = 'true';
 process.env.REGISTRATION_ENABLED = 'true';
 const app = require('../dist/app').default;
 const db = require('../dist/database/prismaClient').default;
@@ -38,7 +41,27 @@ async function call(
   assert.equal(res.status, status, path + ' retornou ' + res.status);
   return status === 204 ? null : res.json();
 }
-const signup = (user) => call('/login/register', 201, null, user);
+const accepted = {
+  message:
+    'Se o endereço estiver disponível, sua conta foi criada. Entre com sua senha.',
+};
+async function collectionBody(path, token, recipeData) {
+  if (path === '/favorites') return { recipeData };
+  const { revision } = await call(
+    `/progress/${recipeData.recipeId}`,
+    200,
+    token,
+    {
+      checked: [0, 1, 2, 3, 4],
+      revision: null,
+    },
+  );
+  return { recipeData, revision };
+}
+async function signup(user) {
+  assert.deepEqual(await call('/login/register', 202, null, user), accepted);
+  return call('/login', 200, null, user);
+}
 test('prontidão distingue processo ativo e banco indisponível', async (t) => {
   assert.deepEqual(await call('/ready', 200), {
     application: 'up',
@@ -101,7 +124,7 @@ test('paginação limitada, desempate, filtro e última página', async () => {
 });
 test('cadastro não persiste senha legível', async () => {
   const user = credentials();
-  await signup(user);
+  assert.deepEqual(await call('/login/register', 202, null, user), accepted);
   const row = await db.user.findUniqueOrThrow({ where: { email: user.email } });
   assert.ok(row.password !== user.password);
 });
@@ -109,7 +132,15 @@ test('sessão assinada, login, duplicata e validação', async () => {
   const user = credentials();
   const { token } = await signup(user);
   assert.ok(token.split('.').length === 3);
-  await call('/login/register', 409, null, user);
+  const different = randomUUID();
+  assert.deepEqual(
+    await call('/login/register', 202, null, {
+      email: user.email.toUpperCase(),
+      password: different,
+    }),
+    accepted,
+  );
+  await call('/login', 401, null, { ...user, password: different });
   await call('/login', 401, null, { ...user, password: randomUUID() });
   await call('/login/register', 400, null, { ...user, email: [] });
   await call('/login/register', 400, null, { ...user, password: 'curta' });
@@ -142,11 +173,13 @@ test('coleções persistem por titular e ignoram identidade externa', async () =
     image: '/receitas/900001.svg',
   };
   for (const path of ['/favorites', '/done-recipes']) {
-    await call(path, 400, B, { email: a.email, recipeData });
+    const body = await collectionBody(path, A, recipeData);
+    await call(path, 400, B, { email: a.email, ...body });
     await call(path, 400, A, {
+      ...body,
       recipeData: { ...recipeData, image: 'http://example.invalid' },
     });
-    await call(path, 201, A, { recipeData });
+    await call(path, 201, A, body);
     assert.deepEqual(await call(path, 200, B), []);
     const again = await call('/login', 200, null, a);
     const rows = await call(path, 200, again.token);
@@ -241,7 +274,10 @@ test('detalhe deve caber na coleção', async (t) => {
       recipeId: valid.idMeal,
     };
     data[field] = field === 'tags' ? ['x'.repeat(192)] : ' ';
-    await call('/done-recipes', 400, token, { recipeData: data });
+    await call('/done-recipes', 400, token, {
+      recipeData: data,
+      revision: randomUUID(),
+    });
   }
 });
 test('corpo excessivo e identificador inválido não chegam ao catálogo', async () => {
@@ -328,13 +364,12 @@ test('integridade: referências, restrição de remoção, legado e cascatas', a
       image: '/receitas/404.svg',
     };
     await call(path, 404, token, { recipeData });
-    await call(path, 201, token, {
-      recipeData: {
-        ...recipeData,
-        recipeId: '900001',
-        image: '/receitas/900001.svg',
-      },
+    const body = await collectionBody(path, token, {
+      ...recipeData,
+      recipeId: '900001',
+      image: '/receitas/900001.svg',
     });
+    await call(path, 201, token, body);
     assert.equal((await call(path, 200, token)).length, 2);
   }
   await assert.rejects(db.recipe.delete({ where: { id: '900001' } }), {
@@ -363,7 +398,7 @@ test('exclusão autenticada exige senha e invalida todas as sessões e coleçõe
     nationality: 'Brasil',
   };
   for (const path of ['/favorites', '/done-recipes'])
-    await call(path, 201, token, { recipeData });
+    await call(path, 201, token, await collectionBody(path, token, recipeData));
   const remove = (status, t, body) =>
     call('/account', status, t, body, 'DELETE');
   delete process.env.ACCOUNT_DELETION_ENABLED;

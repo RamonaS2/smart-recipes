@@ -17,7 +17,7 @@
 | `/favorite-recipes`, `/done-recipes` | Favoritos e histórico |
 | `/profile` | Conta e saída |
 
-Sem sessão, as demais páginas redirecionam ao login. O fallback de caminho desconhecido é `/`. A navegação da SPA não determina a autorização da API.
+Catálogo, detalhes e `/privacy` são públicos. Sem sessão, preparo, favoritos, histórico e perfil redirecionam ao login. O fallback de caminho desconhecido é `/`. A navegação da SPA não determina a autorização da API.
 
 ## HTTP
 
@@ -25,16 +25,19 @@ Sem sessão, as demais páginas redirecionam ao login. O fallback de caminho des
 | --- | --- | --- |
 | `GET /` | Indica processo ativo, não testa o banco | Não |
 | `GET /ready` | Consulta `SELECT 1` via Prisma. Responde 200 com `application: up, database: up` ou 503 com `application: up, database: down` se a consulta falhar | Não |
-| `POST /login/register`, `POST /login` | JSON com `email` e `password` (12–128 caracteres); cadastro 201 ou login 200 | Não |
+| `POST /login/register`, `POST /login` | JSON com `email` e `password` (12–128 caracteres); cadastro 202 neutro sem sessão ou login 200 | Não |
+| `GET /registration-status`, `GET /privacy-contact` | Capacidades e contato público aprovado ou nulo | Não |
+| `GET /progress/:id`, `POST /progress/:id` | `{checked: number[], revision: string ou null}` | Bearer |
+| `DELETE /account` | Somente senha atual, 204 se removida | Bearer |
 | `GET /meals?search=arroz` | Busca opcional de até 80 caracteres | Não |
 | `GET /meals/categories` | Lista categorias | Não |
 | `GET /meals/filter?category=Sopas` | Categoria obrigatória de até 80 caracteres | Não |
 | `GET /meals/:id` | Detalhe da receita | Não |
 | `GET /favorites`, `POST /favorites` | Lista ou salva `recipeData` | Bearer |
 | `DELETE /favorites/:recipeId` | Remove pelo ID local ou `legacy-<id>` | Bearer |
-| `GET /done-recipes`, `POST /done-recipes` | Lista por data decrescente ou registra conclusão | Bearer |
+| `GET /done-recipes`, `POST /done-recipes` | Lista por data decrescente ou registra conclusão com `recipeData` e `revision` obrigatória | Bearer |
 
-`recipeData` contém `recipeId`, `type`, `name`, `image`, `category` e `nationality`; a conclusão aceita `tags` como lista opcional (até 191 caracteres após unir por vírgula). Para uma gravação use, por exemplo, `{"recipeData":{"recipeId":"900001","type":"meal","name":"Sopa de abóbora e gengibre","image":"/receitas/900001.svg","category":"Sopas","nationality":"Brasil"}}`. Os campos são validados, mas o servidor obtém título, imagem, categoria, nacionalidade e tag de categoria pelo catálogo e o usuário pela sessão. Receita ausente: 404; favorito duplicado: 409. O corpo JSON tem limite de 12 kb; erros são objetos com `message`. Origem divergente resulta em 403 e rota desconhecida em 404.
+`recipeData` contém `recipeId`, `type`, `name`, `image`, `category` e `nationality`; a conclusão aceita `tags` como lista opcional (até 191 caracteres após unir por vírgula). Para favoritar use, por exemplo, `{"recipeData":{"recipeId":"900001","type":"meal","name":"Sopa de abóbora e gengibre","image":"/receitas/900001.svg","category":"Sopas","nationality":"Brasil"}}`. Para concluir, envie `{"recipeData": {...}, "revision": "<UUID devolvido pelo último salvamento>"}` com os mesmos dados de receita. A API exige a revisão atual e todos os índices marcados, em qualquer ordem. Lista vazia ou parcial: 400 sem apagar progresso nem gerar histórico. Revisão desatualizada: 409. Os campos são validados, mas o servidor obtém título, imagem, categoria, nacionalidade e tag de categoria pelo catálogo e o usuário pela sessão. Receita ausente: 404; favorito duplicado: 409. O corpo JSON tem limite de 12 kb; erros são objetos com `message`. Origem divergente resulta em 403 e rota desconhecida em 404.
 
 `GET /meals?search=abobora&page=1` e `GET /meals/filter?category=Sopas&page=1` usam `{ items, hasMore }` com até 12 resultados em ordem de ID. Sem `page`, mantêm o array completo para clientes existentes. A busca parcial usa a collation MySQL e escapa curingas. Cartões: `idMeal`, `strMeal`, `strArea`, `strCategory`, `strDescription`, `strMealThumb`, `strTags`. `GET /meals/900001` acrescenta `strInstructions`, `strIngredient1`/`strMeasure1` até 20 pares. Sem vídeo externo no seed. Categoria inexistente: lista vazia. Limite local: 429. Indisponibilidade ou dado inconsistente: 503; timeouts Prisma P1008/P2024: 504.
 
@@ -47,5 +50,5 @@ O aviso de espera aparece após 1,5 s nos fluxos com `WaitNotice`. Não há reen
 ## Decisões e consequências
 
 - A restrição composta de `FavoriteRecipe` impede duplicar o mesmo favorito por usuário. `DoneRecipe` registra eventos distintos, não um único estado. Um reenvio após perda da resposta pode exigir reconciliação.
-- `sessionStorage.progress` agrupa as marcações pelo ID da receita. Posição e nome distinguem porções. A conclusão bem-sucedida remove a entrada; a saída limpa a sessão. Não há sincronização entre dispositivos. Marcações legadas só por nome não são restauradas; mudanças na ordem podem invalidar itens.
-- Persistir cada marcação no banco permitiria retomar em outro aparelho, mas exigiria novos contratos, regras de concorrência e migração. Não há essa dependência no fluxo atual.
+- A API associa `Progress` ao titular do token e à receita. O checklist guarda até 20 índices de ingredientes distintos e uma revisão UUID. Não reordenar o catálogo sem reconciliar os índices. Não importar marcações antigas da aba: elas não demonstram titularidade.
+- Primeiro POST com `revision: null`; os seguintes usam a última revisão confirmada. Para substituir, a transação remove exatamente uma linha pela combinação de titular, receita e revisão e insere o novo estado. Não há UPDATE nem intervalo visível sem progresso confirmado entre essas operações. Uma falha na inserção reverte a remoção. Conflito de revisão: 409, sem sobrescrever. A interface aguarda a resposta antes de confirmar. Após falha de rede, recarregue para conferir. A conclusão exige a revisão da conta e receita. A exclusão condicional e a gravação do histórico são uma única transação. Sem revisão, não há conclusão. Atualize abas antigas antes de iniciar o preparo; as marcações da versão anterior não são transferidas. Após conclusão, uma nova primeira marcação com revisão nula inicia outro preparo; não há geração persistente para distingui-la de uma primeira marcação atrasada.

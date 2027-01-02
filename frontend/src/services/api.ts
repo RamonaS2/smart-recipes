@@ -66,9 +66,8 @@ export async function request<T>(
   method = 'GET',
   data?: unknown,
 ): Promise<T> {
-  const privateRoute = /^\/(favorites|done-recipes|account)(?:[/?]|$)/.test(
-    path,
-  );
+  const privateRoute =
+    /^\/(favorites|done-recipes|account|progress)(?:[/?]|$)/.test(path);
   const token =
     privateRoute && currentUser() ? sessionStorage.getItem('access') : null;
   if (privateRoute && !token) throw Error('Sessão expirada.');
@@ -94,6 +93,10 @@ export async function request<T>(
   }).catch(() => {
     throw Error(unavailable);
   });
+  if (res.status === 429)
+    throw Error(
+      'Limite temporário de tentativas. Aguarde um minuto e tente novamente.',
+    );
   if (res.status >= 500) throw Error(unavailable);
   if (
     res.status === 401 &&
