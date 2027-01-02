@@ -119,7 +119,10 @@ function RegistrationForm() {
             Criar <span className="text-primary">Conta</span>
           </h1>
           <p className="text-gray-700 text-sm mt-2 font-medium text-center">
-            Guarde sua senha em local seguro. Não há recuperação por e-mail.
+            Use seu próprio endereço. Não verificamos se o e-mail é seu, por
+            isso outra pessoa pode já tê-lo usado. Guarde sua senha em local
+            seguro. Não há recuperação por e-mail. Sem a senha, você pode perder
+            o acesso e não conseguir excluir a conta pelo perfil.
           </p>
         </div>
 

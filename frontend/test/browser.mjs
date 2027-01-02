@@ -209,6 +209,10 @@ try {
     'O título deve receber o foco antes do primeiro Tab no cadastro',
   );
   await formCheck();
+  await page.getByText(/não verificamos se o e-mail é seu/i).waitFor();
+  await page
+    .getByText(/perder o acesso e não conseguir excluir a conta/i)
+    .waitFor();
   await audit('cadastro');
   const fields = page.locator('input');
   await fields.first().fill('abc..def@example.test');

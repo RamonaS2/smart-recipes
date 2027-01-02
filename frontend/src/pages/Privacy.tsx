@@ -66,10 +66,19 @@ export default function Privacy() {
       <h2 className="font-bold text-xl">Hospedagem e segurança</h2>
       <p>
         Vercel, Render e TiDB Cloud hospedam a interface, a API e o banco. Há
-        processamento fora do Brasil. Para limitar abusos, a API conta pedidos
-        por IP percebido em janelas de um minuto. Os provedores podem manter
-        registros técnicos como IP, horário e rota. Os prazos dos painéis não
-        garantem exclusão de todos os registros internos.
+        processamento fora do Brasil, inclusive nos Estados Unidos. Usamos os
+        dados da conta para prestar o serviço que você solicitou. Para proteger
+        o serviço contra abusos, contamos pedidos por IP em janelas de um
+        minuto. O contador fica na memória até o próximo pedido após a janela ou
+        até o reinício do serviço.
+      </p>
+      <p>
+        Os provedores podem registrar IP, horário e rota. No plano Hobby, os
+        registros de execução ficam disponíveis por uma hora na Vercel e por
+        sete dias no Render. O banco tem cópia diária com retenção de um dia.
+        Esses prazos não garantem a exclusão de todos os registros internos. Em
+        caso de desastre, podemos perder dados: não restauramos contas sem
+        conferir as exclusões posteriores à cópia.
       </p>
       <h2 className="font-bold text-xl">Exclusão e contato</h2>
       <p>
@@ -103,10 +112,12 @@ export default function Privacy() {
       </p>
       {contact && (
         <p>
-          Usamos seu endereço e a mensagem para responder ao pedido. A
-          responsável apaga a correspondência da caixa de atendimento em até 30
-          dias após a resolução, salvo obrigação de conservação. Esse prazo não
-          abrange as cópias do provedor.
+          Usamos o Gmail (Google) para receber e responder ao seu pedido. Seu
+          endereço e a mensagem podem ser processados fora do Brasil. Não
+          transferimos contas com base apenas no endereço do remetente. A
+          responsável apaga a correspondência, inclusive enviados e lixeira, em
+          até 30 dias após a resolução, salvo obrigação de conservação. Esse
+          prazo não abrange as cópias do provedor.
         </p>
       )}
       <Link className="inline-block underline" to="/">
